@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Broad Live Chat</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
@@ -31,7 +31,7 @@ input{cursor:text}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;width:24px;height:24px}
-#app{height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);max-width:1200px;margin:0 auto}
+#app{position:fixed;left:0;right:0;top:var(--top,0px);height:var(--vh,100dvh);overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);max-width:1200px;margin:0 auto}
 .hd{display:flex;align-items:center;gap:4px;height:54px;padding:0 6px;border-bottom:1px solid var(--divider);flex:none}
 .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
 .ib:hover{background:var(--tint)}
@@ -224,6 +224,11 @@ html[data-theme=dark] #stage.radio~#vinfo .vrow{box-shadow:0 12px 28px rgba(0,0,
 #stage.ld{aspect-ratio:16/9;max-height:38vh;background:var(--tint);animation:ldp 1.1s ease-in-out infinite alternate}
 #stage.ld #vid,#stage.ld #rbars{display:none}
 @keyframes ldp{to{opacity:.55}}
+html,body{overflow:hidden}
+#app.kb #vinfo{display:none}
+#app.kb #vid{max-height:calc(var(--vh) * .38)}
+#app.kb #stage.radio{padding:52px 0 0}
+#app.kb #stage.radio #rbars,#app.kb #stage.ld{display:none}
 </style>
 </head>
 <body>
@@ -286,6 +291,31 @@ window.bAsk=function(t,m,y,cb){var o=document.getElementById("bask"),Y=document.
 document.getElementById("baT").textContent=t;document.getElementById("baM").textContent=m;Y.textContent=y;o.hidden=false;
 function done(v){o.hidden=true;if(v)cb()}
 Y.onclick=function(){done(1)};document.getElementById("baN").onclick=function(){done(0)};o.onclick=function(e){if(e.target===o)done(0)}};
+</script>
+
+<script>
+(function(){
+ var app=document.getElementById("app"),txt=document.getElementById("txt"),box=document.getElementById("msgs");
+ var vv=window.visualViewport,base=0,width=0;
+ function fit(){
+  if(vv&&vv.scale>1.01)return;
+  var h=Math.round(vv?vv.height:innerHeight),w=innerWidth;
+  if(w!==width){width=w;base=0}
+  if(h>base)base=h;
+  app.style.setProperty("--vh",h+"px");
+  app.style.setProperty("--top",(vv?vv.offsetTop:0)+"px");
+  var kb=document.activeElement===txt&&h<base-120;
+  var changed=kb!==app.classList.contains("kb");
+  app.classList.toggle("kb",kb);
+  if(changed)box.scrollTop=box.scrollHeight;
+ }
+ if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}
+ addEventListener("resize",fit);
+ addEventListener("pageshow",fit);
+ txt.addEventListener("focus",function(){setTimeout(fit,300)});
+ txt.addEventListener("blur",function(){setTimeout(fit,100)});
+ fit();setTimeout(fit,500);
+})();
 </script>
 
 <script type="module">

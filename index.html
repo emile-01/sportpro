@@ -929,6 +929,7 @@ $("#bell").onclick=function(){
     navigator.serviceWorker.ready.then(function(r){
       if(r.periodicSync)r.periodicSync.register("broad-remind",{minInterval:3*36e5}).catch(function(){});
       toast("Reminders are on");
+if (window.broadPush) window.broadPush();
     });
   });
 };
@@ -1003,6 +1004,29 @@ function boot(){
 /* wait for the video library (max 6s) so testing is accurate */
 function ready(n){if(window.Hls||n>60)boot();else setTimeout(function(){ready(n+1)},100)}
 if(document.readyState==="complete")ready(0);else document.addEventListener("DOMContentLoaded",function(){ready(0)});
+})();
+</script>
+<script>
+(function(){
+  var ready=null;
+  async function setup(){
+    const base="https://www.gstatic.com/firebasejs/10.14.1/";
+    const {initializeApp}=await import(base+"firebase-app.js");
+    const app=initializeApp({apiKey:"AIzaSyBlTdpm_8Ii0Xsn7-je4p_7C6KOgQ0hMac",projectId:"broadchat-37c1e",messagingSenderId:"676270123868",appId:"1:676270123868:web:ae8e8cba2fb72dd42def99",measurementId:"G-PNY53XE2VS"},"broad-push");
+    try{(await import(base+"firebase-analytics.js")).getAnalytics(app)}catch(e){console.warn("Analytics off",e)}
+    return {app:app,fm:await import(base+"firebase-messaging.js")};
+  }
+  window.broadPush=async function(){
+    try{
+      if(!("Notification" in window)||!("serviceWorker" in navigator))return;
+      if(!ready)ready=setup().catch(function(e){ready=null;throw e});
+      const f=await ready;
+      if(Notification.permission!=="granted")return;
+      const t=await f.fm.getToken(f.fm.getMessaging(f.app),{vapidKey:"BBzQqsHgg3PsW9m9qR54ZkgkJMj8WXOnjwMhyvBDaLCzVn7U3nSsN37xlIKOIv7Mq-hcJZU1uv3Kkp8EJtxh5r0"});
+      if(location.search.includes("pushtest"))prompt("Copy your test token",t);
+    }catch(e){console.warn("Push setup failed",e)}
+  };
+  addEventListener("load",function(){setTimeout(window.broadPush,3000)});
 })();
 </script>
 </body>
