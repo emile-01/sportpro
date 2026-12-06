@@ -286,6 +286,43 @@ html[data-theme=dark] #bask .bk{border:1px solid var(--divider)}
 .bxr .ok{display:flex;align-items:center;gap:5px;letter-spacing:.02em}
 .bxr .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:#1fa44a}
 </style>
+<script>
+(function(){
+var box;
+function ui(){if(box)return box;box=document.createElement('div');box.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;max-height:40vh;overflow:auto;z-index:2147483647;background:#220;color:#fff;font:12px/1.4 monospace;padding:8px;border:1px solid #f55;border-radius:8px;white-space:pre-wrap';box.title='tap to clear';box.onclick=function(){box.textContent=''};document.documentElement.appendChild(box);return box}
+function show(msg,url){
+  var hint='';
+  if(url&&location.protocol==='https:'&&/^http:/i.test(url))hint='\n→ MIXED CONTENT: https page cannot load an http:// stream. Browser blocks it.';
+  console.error('[PLAYBACK]',msg,url||'');
+  var d=document.createElement('div');d.style.cssText='border-bottom:1px solid #633;padding:4px 0';
+  d.textContent='['+new Date().toLocaleTimeString()+'] '+msg+(url?'\nURL: '+url:'')+hint;ui().appendChild(d);
+}
+var MC={1:'ABORTED',2:'NETWORK (stream unreachable/blocked)',3:'DECODE (broken or unsupported data)',4:'SRC_NOT_SUPPORTED (format/codec not playable here, or URL dead)'};
+/* 1) native media errors */
+document.addEventListener('error',function(e){var m=e.target;if(m&&(m.tagName==='VIDEO'||m.tagName==='AUDIO')){var c=m.error;show('MEDIA ERROR code '+(c&&c.code)+' '+(MC[c&&c.code]||'')+(c&&c.message?' | '+c.message:''),m.currentSrc||m.src)}},true);
+/* 2) play() rejected (autoplay policy etc.) */
+var P=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){var r=P.apply(this,arguments),s=this.currentSrc||this.src;if(r&&r.catch)r.catch(function(e){if(e&&e.name!=='AbortError')show('play() REJECTED: '+e.name+' - '+e.message+(e.name==='NotAllowedError'?'\n→ AUTOPLAY BLOCKED: browser needs a tap/click first.':''),s)});return r};
+/* 3) hls.js errors (wraps Hls once it loads) */
+var t=setInterval(function(){
+  if(!window.Hls||window.Hls.__dbg)return;clearInterval(t);var O=window.Hls;
+  window.Hls=new Proxy(O,{get:function(a,k){return k==='__dbg'?1:a[k]},construct:function(T,args){
+    var h=new T(args[0]);
+    h.on(T.Events.ERROR,function(ev,d){
+      var code=d.response&&d.response.code,why='';
+      if(/ManifestLoad|LevelLoad|FragLoad/i.test(d.details)){
+        why=code===0||code===undefined?'\n→ No response: CORS blocked, mixed content, offline, or server down.':
+            (code===403||code===451)?'\n→ '+code+': stream refuses you (geo-block / hotlink / token).':
+            (code===404||code===410)?'\n→ '+code+': stream URL is dead.':'\n→ HTTP '+code;
+      }else if(/Parsing|Codec|Demux/i.test(d.details))why='\n→ Not a valid HLS stream or unsupported codec.';
+      show('HLS '+(d.fatal?'FATAL ':'')+d.type+' / '+d.details+(code!==undefined?' (HTTP '+code+')':'')+why,d.url||(d.context&&d.context.url));
+    });
+    return h}});
+},50);
+setTimeout(function(){clearInterval(t);if(!window.Hls)show('hls.js NEVER LOADED (both CDNs blocked/offline). .m3u8 will fail in Chrome/Firefox/Edge.')},8000);
+window.addEventListener('error',function(e){if(!(e.target&&e.target.tagName))show('JS ERROR: '+e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno)});
+})();
+</script>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Broad – watch TV and listen to radio live</h1>
@@ -824,7 +861,7 @@ function play(i,auto){
   v.onpause=function(){setPP(PLAY)};v.onwaiting=function(){setSt("Buffering…")};v.onerror=fail;
   var isH=/\.m3u8?(\?|$)/i.test(i.url)||i.url.indexOf("m3u8")>-1;
   if(isH&&window.Hls&&Hls.isSupported()){
-    hls=new Hls({manifestLoadingTimeOut:9000,manifestLoadingMaxRetry:1,levelLoadingTimeOut:9000,fragLoadingTimeOut:12000,fragLoadingMaxRetry:1,maxBufferLength:12});
+    hls=new Hls({manifestLoadingTimeOut:9000,manifestLoadingMaxRetry:1,levelLoadingTimeOut:9000,fragLoadingTimeOut:12000,fragLoadingMaxRetry:3,maxBufferLength:40,maxMaxBufferLength:80,liveSyncDurationCount:5,liveMaxLatencyDurationCount:10,backBufferLength:20});
     hls.on(Hls.Events.ERROR,function(e,d){if(d.fatal){if(i.bk&&!i.nat&&v.canPlayType("application/vnd.apple.mpegurl")){i.nat=1;try{hls.destroy()}catch(x){}hls=null;v.src=i.url;go();return}fail()}});
     hls.loadSource(i.url);hls.attachMedia(v);hls.on(Hls.Events.MANIFEST_PARSED,function(){applyQ();go()});
   }else{v.src=i.url;go()}
