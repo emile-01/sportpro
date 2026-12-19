@@ -177,6 +177,97 @@ body.dj #chart .ch-in,body.pl #chart .ch-in{padding-bottom:260px}
 #chart .cr{padding:10px 12px;border-radius:12px;border-bottom-color:transparent}
 #chart .cr:hover{background:var(--tint)}
 }
+/* search + share icons */
+#f{display:none!important}
+.hdr #shr{right:64px}
+.hdr #sbtn{right:112px}
+.hdr #inst{right:160px}
+@media(max-width:1023px){.hdr{justify-content:flex-start;padding-left:72px}}
+@media(min-width:1024px){.hdr #shr{right:80px}.hdr #sbtn{right:128px}.hdr #inst{right:176px}}
+.sbar{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--bg);z-index:20}
+.sbar[hidden]{display:none}
+.hdr .sbar .ib{position:static;transform:none}
+.sbox{flex:1;min-width:0;max-width:640px;margin:0 auto;display:flex;align-items:center;background:var(--tint);border-radius:99px;padding-left:16px}
+.sbox input{border:0;background:transparent;min-height:40px;padding:0}
+.sbox button{border:0;background:none;color:var(--ink);width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:none;padding:0}
+.shist{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--divider);padding:4px 16px 8px;z-index:20}
+.shist[hidden]{display:none}
+.sh{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;color:var(--ink);font:400 16px/24px var(--font);padding:12px 4px;text-align:left}
+.sh svg{flex:none;color:var(--mute)}
+/* header icons without grey circles */
+.hdr .ib,.hdr .gb{background:none}
+.hdr .ib:active,.hdr .gb:active{background:var(--tint)}
+@media(hover:hover){.hdr .ib:hover,.hdr .gb:hover{background:var(--tint)}}
+@media(max-width:1023px){
+.hdr #th{right:8px}
+.hdr #shr{right:48px}
+.hdr #sbtn{right:88px}
+.hdr #inst{right:128px}
+}
+/* tidy search bar */
+.sbox{height:44px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.sbox:focus-within{background:var(--bg);border-color:var(--mute)}
+.sbox input,.sbox input:focus,.sbox input:focus-visible{outline:0;border:0;box-shadow:none;font-size:16px}
+.sbox input:placeholder-shown+#sclr{visibility:hidden}
+.alt{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 20px}
+.alt button{flex:none;border:0;background:var(--tint);color:var(--ink);font:500 15px/20px var(--font);padding:9px 16px;border-radius:99px}
+.alt a{align-self:center;color:var(--ink);font-weight:600;padding:9px 4px}
+/* search suggestions */
+.sh span{display:flex;flex-direction:column;min-width:0;text-align:left}
+.sh b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh small{color:var(--mute);font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.near[hidden]{display:none}
+#apk{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;padding-top:env(safe-area-inset-top,0px)}
+#apk.on{display:block}
+#apk .pk-in{max-width:720px;margin:0 auto;padding:16px 16px 130px}
+#apk .pk-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+#apk .pk-tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0 6px;scrollbar-width:none}
+#apk .pk-tabs::-webkit-scrollbar{display:none}
+#apk .pk-add{display:flex;gap:8px;margin:14px 0 0}
+#apk .pk-c{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--mute)}
+#apk .pk-bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--divider)}
+#apk .pk-bar span{flex:1;color:var(--mute)}
+#apk h3{margin:18px 0 0}
+#apk .pk-top{position:sticky;top:0;z-index:3;background:var(--bg);padding:14px 16px 10px;max-width:720px;margin:0 auto;border-bottom:1px solid var(--divider)}
+#apk .pk-top h2{font-size:20px;line-height:26px;margin:0 0 2px}
+#apk .pk-top p{margin:0 0 10px;font-size:14px;line-height:20px}
+#apk .pk-res{max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#apk .pk-r{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:0;background:none;border-bottom:1px solid var(--divider);padding:12px 4px;text-align:left;color:var(--ink)}
+#apk .pk-r b{font-weight:600}
+#apk .pk-r span{color:var(--mute);font-size:14px;flex:none}
+#apk .pk-mine{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none;align-items:center;min-height:44px}
+#apk .pk-mine::-webkit-scrollbar{display:none}
+#apk .pk-mine .chip{flex:none}
+#apk .pk-empty{color:var(--mute);font-size:14px}
+#pk.on{display:block}
+#pk .pk-in{max-width:720px;margin:0 auto;padding:16px 16px 130px}
+#pk .pk-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+#pk .pk-tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0 6px;scrollbar-width:none}
+#pk .pk-tabs::-webkit-scrollbar{display:none}
+#pk .pk-add{display:flex;gap:8px;margin:8px 0}
+#pk .pk-c{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--mute)}
+#pk .pk-bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--divider)}
+#pk .pk-bar span{flex:1;color:var(--mute)}
+#pk .pk-top{position:sticky;top:0;z-index:3;background:var(--bg);padding:14px 16px 10px;max-width:720px;margin:0 auto;border-bottom:1px solid var(--divider)}
+#pk .pk-top h2{font-size:20px;line-height:26px;margin:0 0 2px}
+#pk .pk-top p{margin:0 0 10px;font-size:14px;line-height:20px}
+#pk .pk-res{max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#pk .pk-r{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:0;background:none;border-bottom:1px solid var(--divider);padding:12px 4px;text-align:left;color:var(--ink)}
+#pk .pk-r b{font-weight:600}
+#pk .pk-r span{color:var(--mute);font-size:14px;flex:none}
+#pk .pk-mine{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none;align-items:center;min-height:44px}
+#pk .pk-mine::-webkit-scrollbar{display:none}
+#pk .pk-mine .chip{flex:none}
+#pk .pk-empty{color:var(--mute);font-size:14px}
+#pk h3{margin:18px 0 0}
+.btn:disabled{opacity:.35}
+/* rectangular toast */
+.toast{border-radius:8px;padding:12px 16px;font-size:14px;line-height:20px;text-align:left;max-width:min(90vw,420px);box-shadow:0 6px 20px rgba(0,0,0,.28);border:1px solid rgba(128,128,128,.25);animation:toastIn .2s ease-out}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
+.sw{min-width:0}
+.more{display:inline-block;margin-top:8px;border:1px solid var(--divider);background:none;color:var(--ink);border-radius:99px;padding:2px 12px;font:600 13px/20px var(--font)}
+.more:hover,.more:focus-visible{background:var(--tint)}
 </style>
 </head>
 <body>
@@ -197,6 +288,23 @@ body.dj #chart .ch-in,body.pl #chart .ch-in{padding-bottom:260px}
   <button class="ib" id="th" type="button" aria-label="Switch light or dark theme">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
   </button>
+  <button class="ib" id="shr" type="button" aria-label="Share">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11l-7-7v4C7 9 3 13 2 20c2.5-3.5 6-5 12-5v4z"/></svg>
+  </button>
+  <button class="ib" id="sbtn" type="button" aria-label="Search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+  </button>
+  <form class="sbar" id="sbar" hidden>
+    <button class="ib" id="sback" type="button" aria-label="Close search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="sbox">
+      <input id="hq" type="text" enterkeyhint="search" autocomplete="off" aria-label="Search">
+      <button id="sclr" type="button" aria-label="Clear"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="submit" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    </div>
+    <div class="shist" id="shist" hidden></div>
+  </form>
 </header>
 
 <div id="dr"><div class="dbg" id="dbg"></div><div class="dp" id="dp"></div></div>
@@ -218,7 +326,8 @@ body.dj #chart .ch-in,body.pl #chart .ch-in{padding-bottom:260px}
     <input id="q" type="search" placeholder="Search songs" aria-label="Search">
     <button class="btn" type="submit">Search</button>
   </form>
-  <main id="out"><p class="msg">Loading music for your country…</p></main>
+  <div class="near" id="regbar" hidden><label for="pcs">Region</label><select id="pcs"></select></div>
+<main id="out"><p class="msg">Loading music for your country…</p></main>
 </div>
 
 <div id="player">
@@ -265,7 +374,7 @@ body.dj #chart .ch-in,body.pl #chart .ch-in{padding-bottom:260px}
 /* ---- Setup: paste your Firebase Realtime Database URL here so everyone shares the same votes.
    Example: "https://your-project-default-rtdb.firebaseio.com"
    Leave empty and votes are only saved on each person's own device. ---- */
-var DB_URL = "";
+var DB_URL = "https://menyafinder-default-rtdb.europe-west1.firebasedatabase.app";
 
 var mode = "near";
 var $ = function(i){return document.getElementById(i)};
@@ -278,7 +387,7 @@ var tt;
 function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},2800)}
 
 function weekKey(){
-  var d=new Date(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()));
+  var k=new Date(Date.now()+2*36e5), d=new Date(Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()));
   var day=d.getUTCDay()||7; d.setUTCDate(d.getUTCDate()+4-day);
   var y=new Date(Date.UTC(d.getUTCFullYear(),0,1));
   return d.getUTCFullYear()+"-W"+Math.ceil(((d-y)/864e5+1)/7);
@@ -302,10 +411,12 @@ document.querySelectorAll(".chip").forEach(function(b){
     document.title = "menya finder";
     document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
     $("f").hidden=(mode==="vote"||mode==="near");
-    if(PH[mode]) $("q").placeholder=PH[mode];
+    if (PH[mode]) $("q").placeholder = PH[mode];
+$("regbar").hidden = !(mode === "podcast" || mode === "episode");
+if (!$("regbar").hidden) fillRegion();
     if(mode==="vote") renderVote();
     else if(mode==="near") loadNear();
-    else if($("q").value.trim()) search();
+    else if($("q").value.trim()||((mode==="podcast"||mode==="episode")&&podRegion())) search();
     else out.innerHTML='<p class="msg">Type a name above to search, or paste a Spotify link.</p>';
   };
 });
@@ -378,6 +489,101 @@ function rowEl(o){
 /* ---------------- Search ---------------- */
 function search(){
   var q=$("q").value.trim();
+  var pod=(mode==="podcast"||mode==="episode"), cc=pod?podRegion():"";
+  if(pod&&q){var hit=findCountry(q);if(hit){cc=hit.c;setRegion(cc);q=hit.rest||COUNTRIES[cc].n}}
+  if(!q&&!cc) return;
+  var browse = !q;
+  if (browse) q = COUNTRIES[cc].n;
+  if(spotify(q)) return;
+  urlFor(mode,false,$("q").value.trim());
+  out.innerHTML='<p class="msg">Searching…</p>';
+  var kind=mode;
+  var m=kind==="song"?["music","song"]:kind==="podcast"?["podcast","podcast"]:kind==="episode"?["podcast","podcastEpisode"]:["movie","movie"];
+  function find(t){
+    if(browse&&pod) return Promise.all([t,t+" news",t+" stories",t+" culture"].map(function(w){
+      return jsonp("https://itunes.apple.com/search?media="+m[0]+"&entity="+m[1]+"&limit=25&country="+cc+"&term="+encodeURIComponent(w)).then(function(d){return d.results||[]}).catch(function(){return[]});
+    })).then(function(r){
+      var seen={},all=[];
+      [].concat.apply([],r).forEach(function(x){var k=x.collectionId||x.trackId;if(!seen[k]){seen[k]=1;all.push(x)}});
+      return all;
+    });
+    if(kind!=="song") return pod&&cc?jsonp("https://itunes.apple.com/search?media="+m[0]+"&entity="+m[1]+"&limit=50&country="+cc+"&term="+encodeURIComponent(t)).then(function(d){return d.results||[]}):itunes(t,m[0],m[1],50);
+    return Promise.all([
+      jsonp("https://itunes.apple.com/search?media=music&entity=song&attribute=artistTerm&limit=25&term="+encodeURIComponent(t)).then(function(d){return d.results||[]}),
+      itunes(t,"music","song",40)
+    ]).then(function(r){
+      var seen={},all=[];
+      r[0].concat(r[1]).forEach(function(x){
+        var k=x.trackId||(x.trackName+x.artistName);
+        if(!seen[k]){seen[k]=1;all.push(x)}
+      });
+      return all;
+    });
+  }
+  var words=q.replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(Boolean);
+  var tries=[q];
+  if(words.length>1){
+    tries.push(words.slice(0,-1).join(" "));
+    tries.push(words.slice().sort(function(a,b){return b.length-a.length})[0]);
+  }
+  tries=tries.filter(function(t,i){return t&&tries.indexOf(t)===i});
+  function none(){
+    out.innerHTML='<p class="msg">No results for “'+esc(q)+'”. Try one of these:</p><div class="alt"></div>';
+    var box=out.querySelector(".alt");
+    [["song","Songs and artists"],["podcast","Podcasts"],["episode","Episodes"]].forEach(function(a){
+      if(a[0]===kind) return;
+      var b=document.createElement("button");
+      b.type="button"; b.textContent="Search "+a[1];
+      b.onclick=function(){document.querySelector('.chip[data-m="'+a[0]+'"]').click()};
+      box.appendChild(b);
+    });
+    var y=document.createElement("a");
+    y.target="_blank"; y.rel="noopener";
+    y.href="https://www.youtube.com/results?search_query="+encodeURIComponent(q+(kind==="movie"?" trailer":""));
+    y.textContent="Search on YouTube";
+    box.appendChild(y);
+  }
+  (function next(i){
+    return find(tries[i]).then(function(items){
+      if(kind!==mode) return;
+      if(items.length){
+        if(kind==="movie"||kind==="episode") items.sort(function(a,b){return (a.releaseDate||"")<(b.releaseDate||"")?1:-1});
+        render(items,kind,out);
+        if(i>0){
+          var n=document.createElement("p"); n.className="msg";
+          n.textContent="No exact match for “"+q+"”. Showing results for “"+tries[i]+"”.";
+          out.insertBefore(n,out.firstChild);
+        }
+      }else if(i+1<tries.length) return next(i+1);
+      else none();
+    });
+  })(0).catch(function(){out.innerHTML='<p class="msg">Could not reach the service. Check your connection and search again.</p>'});
+}
+function podRegion(){var s=ls("pcc");return s&&COUNTRIES[s]&&s!=="ww"?s:""}
+function setRegion(c){ls("pcc",c);var s=$("pcs");if(s)s.value=c}
+function fillRegion(){
+  var s=$("pcs"),cur=podRegion();
+  s.innerHTML='<option value="">Any country</option>'+Object.keys(COUNTRIES).filter(function(k){return k!=="ww"}).map(function(k){
+    return '<option value="'+k+'"'+(k===cur?" selected":"")+'>'+COUNTRIES[k].n+'</option>';
+  }).join("");
+  s.onchange=function(){
+    ls("pcc",this.value);
+    $("q").value = "";
+    if (podRegion()) search();
+    else out.innerHTML='<p class="msg">Type a name above to search, or pick a region.</p>';
+  };
+}
+function findCountry(q){
+  var l=" "+q.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ")+" ";
+  for(var k in COUNTRIES){
+    if(k==="ww") continue;
+    var n=" "+COUNTRIES[k].n.toLowerCase()+" ";
+    if(l.indexOf(n)>-1) return {c:k,rest:l.replace(n," ").replace(/\s+/g," ").trim()};
+  }
+  return null;
+}
+function searchOld(){
+  var q=$("q").value.trim();
   if(!q) return;
   if (spotify(q)) return;
   urlFor(mode, false, q);
@@ -401,7 +607,7 @@ var QUEUE=[], PQ=[]; function render(items,kind,into){   if(kind==="song") QUEUE
   items.forEach(function(it){
     var o={img:art(it.artworkUrl100||it.artworkUrl160||it.artworkUrl60)};
     if(kind==="song"){
-      o.title=it.trackName; o.sub=it.artistName+(it.collectionName?", "+it.collectionName:""); o.tag=it.previewUrl?"Play 30s":"";
+      o.title=it.trackName; o.sub=it.artistName+(it.collectionName?", "+it.collectionName:""); o.tag=it.previewUrl?((Date.now()-new Date(it.releaseDate||0))<45*864e5?"New · Play 30s":"Play 30s"):"";
       o.on=function(){ if(it.previewUrl){
   var p=getJ("plays",{}); p[it.artistName]=(p[it.artistName]||0)+1; ls("plays",JSON.stringify(p));
   play(it.previewUrl,it.trackName+" – "+it.artistName,false);
@@ -416,14 +622,23 @@ var QUEUE=[], PQ=[]; function render(items,kind,into){   if(kind==="song") QUEUE
       o.title=it.trackName; o.sub=[(it.releaseDate||"").slice(0,4),it.primaryGenreName].filter(Boolean).join(", "); o.tag=it.previewUrl?"Trailer":"Find trailer";
       o.on=function(){ if(it.previewUrl) play(it.previewUrl.replace(/^http:/,"https:"),it.trackName+" (trailer)",true); else noTrailer(it.trackName) };
     }
-    g.appendChild(card(o));
+    var cd=card(o);
+    if(kind==="song"){
+      var w=document.createElement("div"); w.className="sw";
+      var mb=document.createElement("button");
+      mb.type="button"; mb.className="more"; mb.textContent="More from artists";
+      mb.onclick=function(){moreFromArtists(it)};
+      w.appendChild(cd); w.appendChild(mb); g.appendChild(w);
+    }else g.appendChild(cd);
   });
   into.innerHTML=""; into.appendChild(g);
 }
 
+var epPushed=false;
 function episodes(show){
+  try{history.pushState({ep:1},"",location.pathname+location.search);epPushed=true}catch(e){epPushed=false}
   out.innerHTML='<p class="msg">Loading episodes…</p>';
-  jsonp("https://itunes.apple.com/lookup?id="+show.collectionId+"&media=podcast&entity=podcastEpisode&limit=40")
+  jsonp("https://itunes.apple.com/lookup?id="+show.collectionId+"&media=podcast&entity=podcastEpisode&limit=40"+(podRegion()?"&country="+podRegion():""))
     .then(function(d){
       var eps=(d.results||[]).filter(function(x){return x.episodeUrl});
       out.innerHTML='<button class="back" id="bk">‹ Back to results</button><h2>'+esc(show.collectionName)+'</h2>';
@@ -434,9 +649,65 @@ function episodes(show){
           on:function(){play(ep.episodeUrl,ep.trackName,false)}}));
       });
       out.appendChild(list);
-      $("bk").onclick=search;
+      $("bk").onclick=function(){ if(epPushed){epPushed=false;history.back()} else search() };
     })
     .catch(function(){out.innerHTML='<p class="msg">Could not load episodes. Go back and try again.</p>'});
+}
+
+/* ---------------- More from the artists on a song ---------------- */
+var MAS=[];
+function maBack(){
+  var s=MAS[MAS.length-1];
+  if(!s) return false;
+  if(!$("mab")||s.mode!==mode){MAS=[];return false}
+  MAS.pop();
+  out.innerHTML="";
+  s.prev.forEach(function(n){out.appendChild(n)});
+  window.scrollTo(0,s.y);
+  return true;
+}
+function songArtists(it){
+  var cred=it.artistName||"";
+  var f=(it.trackName||"").match(/[\(\[](?:feat\.?|ft\.?|featuring|with)\s+([^\)\]]+)[\)\]]/i);
+  if(f) cred+=" & "+f[1];
+  var seen={},list=[];
+  cred.split(/\s*,\s*|\s+(?:&|\+|feat\.?|ft\.?|featuring|with|x|and|vs\.?)\s+/i).forEach(function(a){
+    a=a.trim(); var k=a.toLowerCase();
+    if(a.length>1&&!seen[k]){seen[k]=1;list.push(a)}
+  });
+  return list.slice(0,4);
+}
+function moreFromArtists(it){
+  var names=songArtists(it);
+  if(!names.length) names=[it.artistName];
+  var s={prev:[].slice.call(out.childNodes),y:window.pageYOffset||0,mode:mode,pushed:false};
+  MAS.push(s);
+  try{history.pushState({ma:1},"",location.pathname+location.search);s.pushed=true}catch(e){}
+  out.innerHTML='<button class="back" id="mab" type="button">‹ Back</button><h2></h2>';
+  out.querySelector("h2").textContent="More from the artists on “"+it.trackName+"”";
+  $("mab").onclick=function(){ if(s.pushed) history.back(); else maBack() };
+  window.scrollTo(0,0);
+  var all=[];
+  names.forEach(function(a){
+    var h=document.createElement("h3"); h.textContent=a;
+    var box=document.createElement("div"); box.innerHTML='<p class="msg">Loading…</p>';
+    out.appendChild(h); out.appendChild(box);
+    var re=new RegExp("(^|[^\\p{L}\\p{N}])"+a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^\\p{L}\\p{N}])","iu");
+    jsonp("https://itunes.apple.com/search?media=music&entity=song&attribute=artistTerm&limit=40&term="+encodeURIComponent(a))
+      .then(function(d){
+        var seen={};
+        var items=(d.results||[]).filter(function(x){
+          if(!x.previewUrl||x.trackId===it.trackId||!re.test(x.artistName||"")) return false;
+          var k=(x.trackName||"").toLowerCase();
+          if(seen[k]) return false;
+          seen[k]=1; return true;
+        }).slice(0,8);
+        if(!items.length){box.innerHTML='<p class="msg">No other songs found for '+esc(a)+'.</p>';return}
+        render(items,"song",box);
+        all=all.concat(items); QUEUE=all.slice();
+      })
+      .catch(function(){box.innerHTML='<p class="msg">Could not load songs. Check your connection.</p>'});
+  });
 }
 
 /* ---------------- Near me ---------------- */
@@ -495,7 +766,8 @@ function detectCountry(){
   var saved=ls("country");
   if(saved&&COUNTRIES[saved]) return Promise.resolve(saved);
   var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
-  var guess=TZ[tz]||"ww";
+  var guess = TZ[tz] || "ww";
+  if (TZ[tz] && COUNTRIES[TZ[tz]]) return Promise.resolve(TZ[tz]);
   return fetch("https://ipwho.is/").then(function(r){return r.json()}).then(function(d){
     var c=String(d.country_code||"").toLowerCase();
     return COUNTRIES[c]?c:guess;
@@ -504,7 +776,701 @@ function detectCountry(){
 function getJ(k,d){try{return JSON.parse(ls(k)||"")||d}catch(e){return d}}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 
+var MIXW=["afrobeats","amapiano","hip hop","r&b","pop hits","dancehall","reggae","gospel","latin","house","soul","rap","love songs","new music","trending","bongo flava","highlife","gengetone","drill","trap","k-pop","reggaeton","salsa","dance","chill","party","workout","romantic","acoustic","live","remix","rock","country","jazz","indie","electronic","worship","street","summer","new release"];
+var LOCAL_TERMS={
+  rw:["Kinyarwanda","Rwanda new music","Kigali","Rwandan afrobeat","Rwanda gospel","Rwanda hip hop","Rwanda rnb","Ikinyarwanda"]
+};
+/* upcoming local artists per country - edit/add names freely */
+var RISING={
+  rw:["Chriss Eazy","Bwiza","Ariel Wayz","Kenny Sol","Juno Kizigenza","Alyn Sano","Yverry","Bushali","Kivumbi King","Okkama","Zeotrap","Danny Nanone","Social Mula"]
+};
+/* Apple's own "most played" chart for a country = the popular artists */
+var CHART_CACHE={};
+function popularArtists(c){
+  var cc=(c&&c!=="ww")?c:"us";
+  if(CHART_CACHE[cc]) return CHART_CACHE[cc];
+  function pull(code){
+    return fetch("https://rss.applemarketingtools.com/api/v2/"+code+"/music/most-played/50/songs.json")
+      .then(function(r){return r.json()})
+      .then(function(d){return (d.feed&&d.feed.results)||[]})
+      .catch(function(){return []});
+  }
+  CHART_CACHE[cc]=pull(cc).then(function(l){
+    if(l.length||cc==="us") return l;
+    return pull("us");                       /* country has no chart: use the US chart */
+  }).then(function(l){ if(!l.length) delete CHART_CACHE[cc]; return l });
+  return CHART_CACHE[cc];
+}
+/* Apple chart for the country, tagged with the store it came from */
+var CHART_CACHE={};
+function popularArtists(c){
+  var cc=(c&&c!=="ww")?c:"us";
+  if(CHART_CACHE[cc]) return CHART_CACHE[cc];
+  function pull(code){
+    return fetch("https://rss.applemarketingtools.com/api/v2/"+code+"/music/most-played/50/songs.json")
+      .then(function(r){return r.json()})
+      .then(function(d){var l=(d.feed&&d.feed.results)||[];l.forEach(function(x){x._cc=code});return l})
+      .catch(function(){return []});
+  }
+  CHART_CACHE[cc]=pull(cc).then(function(l){return (l.length||cc==="us")?l:pull("us")})
+    .then(function(l){if(!l.length) delete CHART_CACHE[cc]; return l});
+  return CHART_CACHE[cc];
+}
+
+/* junk filters: karaoke, tributes, sleep/white-noise, AI/sped-up spam */
+var BAD_TXT=/karaoke|tribute|lullab|white noise|sleep|meditat|instrumental|piano version|8d audio|sped up|slowed|nightcore|ai generated|made by ai|\bai\b|suno|udio|originally performed|cover version|for kids|nursery/i;
+var BAD_GEN=/karaoke|children|spoken|new age|soundtrack/i;
+
+function mixSongs(c,N,genre,again){
+  var shown=getJ("shown",[]), yr=new Date().getFullYear();
+  var seenS={}; shown.forEach(function(id){seenS[id]=1});
+  var info=COUNTRIES[c], cname=(c&&c!=="ww"&&info)?info.n:"", cq=cname?"&country="+c:"";
+  function J(u){return jsonp(u).then(function(d){return d.results||[]}).catch(function(){return []})}
+
+  var gw=genre?String(genre).toLowerCase().replace(/[^a-z0-9& ]/g," ").split(/\s+/).filter(function(w){return w.length>2}):[];
+  function gmatch(x){
+    if(!gw.length) return true;
+    var s=((x.primaryGenreName||"")+" "+x.trackName+" "+(x.collectionName||"")).toLowerCase();
+    return gw.some(function(w){return s.indexOf(w)>-1});
+  }
+  function good(x){
+    var t=x.trackTimeMillis; if(t&&(t<75000||t>480000)) return false;
+    if(BAD_TXT.test(x.artistName+" "+x.trackName+" "+(x.collectionName||""))) return false;
+    if(BAD_GEN.test(x.primaryGenreName||"")) return false;
+    return true;
+  }
+
+  var terms=[], LT=(window.LOCAL_TERMS||{})[c];
+  if(cname){
+    terms=shuffle((LT||[cname+" new music",cname+" songs",cname+" new release"]).slice()).slice(0,4);
+    if(genre){terms.push(cname+" "+genre);terms.push(genre+" new");terms.push(genre+" "+yr)}
+    else shuffle(MIXW.slice()).slice(0,2).forEach(function(b){terms.push(cname+" "+b)});
+  } else {
+    terms=genre?[genre,genre+" new",genre+" "+yr,genre+" "+(yr-1)]:shuffle(MIXW.slice()).slice(0,5);
+  }
+
+  /* ---- 1. gather from 3 independent sources ---- */
+  return popularArtists(c).then(function(chart){
+    var cc=chart.length?chart[0]._cc:"us", ccq="&country="+cc;
+    var popIds={}, artists=[];
+    chart.forEach(function(x){if(x.artistId&&!popIds[x.artistId]){popIds[x.artistId]=1;artists.push(x.artistId)}});
+    var pick=shuffle(artists.slice(0,40)).slice(0,genre?10:6);
+    var cids=shuffle(chart.map(function(x){return x.id}).filter(Boolean)).slice(0,genre?30:20);
+
+    var termJobs=[];
+    terms.forEach(function(t){
+      var u="https://itunes.apple.com/search?media=music&entity=song&limit=100&term="+encodeURIComponent(t);
+      termJobs.push(J(u)); if(cq) termJobs.push(J(u+cq));
+    });
+    return Promise.all([
+      Promise.all(termJobs),                                                     /* A: search results (kept in rank order) */
+      Promise.all(pick.map(function(id){return J("https://itunes.apple.com/lookup?id="+id+"&entity=album&limit=3&sort=recent"+ccq)})), /* B: chart artists' latest albums */
+      cids.length?J("https://itunes.apple.com/lookup?id="+cids.join(",")+ccq):Promise.resolve([])  /* C: chart songs themselves */
+    ]).then(function(rr){
+      var albums=[];
+      rr[1].forEach(function(l){l.forEach(function(x){if(x.wrapperType==="collection"&&x.collectionId) albums.push(x.collectionId)})});
+      return (albums.length?J("https://itunes.apple.com/lookup?id="+albums.slice(0,18).join(",")+"&entity=song&limit=200"+ccq):Promise.resolve([]))
+        .then(function(ps){return {chart:chart,popIds:popIds,terms:rr[0],chartSongs:rr[2],popSongs:ps}});
+    });
+  }).then(function(D){
+    /* ---- 2. build the pool: clean, de-duplicate, keep a rank score s (0..1) ---- */
+    var now=Date.now(), map={}, pool=[], chartEmpty=!D.chart.length;
+    function add(x,s){
+      if(!x.artistName||!x.previewUrl||!x.releaseDate||!x.trackId||seenS[x.trackId]||!good(x)) return;
+      var o=map[x.trackId];
+      if(o){if(s>o.s)o.s=s;return}
+      map[x.trackId]=o={x:x,s:s}; pool.push(o);
+    }
+    D.terms.forEach(function(l){l.forEach(function(x,i){add(x,1-i/Math.max(l.length,1))})}); /* iTunes ranks by relevance/popularity: top = better */
+    D.popSongs.forEach(function(x){add(x,.7)});
+    D.chartSongs.forEach(function(x){add(x,1)});
+
+    var per={};
+    pool.forEach(function(o){per[o.x.artistId]=(per[o.x.artistId]||0)+1});
+
+    /* ---- 3. score every song ---- */
+    pool.forEach(function(o){
+      var x=o.x, days=Math.max(0,(now-new Date(x.releaseDate))/864e5), n=per[x.artistId]||1;
+      o.r=Math.exp(-days/90);                                        /* recency: halves every ~2 months */
+      o.pop=!!D.popIds[x.artistId]||(chartEmpty&&o.s>=.9);           /* popular = in Apple chart (or top-10% search rank if chart failed) */
+      o.flood=(n>=8&&!o.pop);                                        /* one uploader with 8+ tracks = likely spam */
+      var depth=(n>=2&&n<=5)?1:0;                                    /* real artists have a few songs, not zero and not hundreds */
+      var gm=gmatch(x)?1:.3;
+      o.popScore=(.55*o.r+.45*o.s)*gm;
+      o.newScore=(.4*o.s+.4*o.r+.2*depth)*gm;
+    });
+
+    var N1=Math.round(N*.5), N2=Math.round(N*.4), N3=N-N1-N2;
+
+    /* weighted random order: higher score = more likely early, but not always the same songs */
+    function wsort(list,wf){
+      return list.map(function(o){var w=Math.max(wf(o),1e-6);w=w*w;return [Math.pow(Math.random(),1/w),o]})
+        .sort(function(a,b){return b[0]-a[0]}).map(function(a){return a[1]});
+    }
+    var popL=wsort(pool.filter(function(o){return o.pop}),function(o){return o.popScore});
+    var newL=wsort(pool.filter(function(o){return !o.pop&&!o.flood&&(per[o.x.artistId]>=2||o.s>=.5)}),function(o){return o.newScore});
+    var allL=wsort(pool,function(){return 1});
+
+    var items=[], used={}, cnt={};
+    function take(list,n){
+      for(var i=0,got=0;i<list.length&&got<n;i++){
+        var x=list[i].x;
+        if(used[x.trackId]||(cnt[x.artistName]||0)>=2) continue;
+        used[x.trackId]=1; cnt[x.artistName]=(cnt[x.artistName]||0)+1; items.push(x); got++;
+      }
+    }
+    take(popL,N1);                 /* 50% popular artists */
+    take(newL,N2);                 /* 40% fresh artists (quality-filtered) */
+    take(allL,N3);                 /* 10% random */
+    take(newL,N-items.length);
+    take(popL,N-items.length);
+    take(allL,N-items.length);
+
+    try{console.log("[mix]",{chart:D.chart.length,pool:pool.length,popular:popL.length,fresh:newL.length,shown:items.length})}catch(e){}
+
+    if(items.length<Math.min(8,N)&&!again&&shown.length){ls("shown","[]");return mixSongs(c,N,genre,true)}
+    ls("shown",JSON.stringify(shown.concat(items.map(function(x){return x.trackId})).slice(-400)));
+    return shuffle(items);
+  });
+}
+function mixSongsOldV6(c,N,genre,again){
+  var shown=getJ("shown",[]), sart=getJ("sart",[]), yr=new Date().getFullYear();
+  var seenS={}, seenA={};
+  shown.forEach(function(id){seenS[id]=1});
+  sart.forEach(function(a){seenA[a]=1});
+  var info=COUNTRIES[c], cname=(c&&c!=="ww"&&info)?info.n:"", cq=cname?"&country="+c:"";
+  function J(u){return jsonp(u).then(function(d){return d.results||[]}).catch(function(){return []})}
+  function songs(l){return l.filter(function(x){return x.artistName&&x.previewUrl&&x.releaseDate&&x.trackId})}
+
+  var gw=genre?String(genre).toLowerCase().replace(/[^a-z0-9& ]/g," ").split(/\s+/).filter(function(w){return w.length>2}):[];
+  function gmatch(x){
+    if(!gw.length) return true;
+    var s=((x.primaryGenreName||"")+" "+x.trackName+" "+(x.collectionName||"")).toLowerCase();
+    return gw.some(function(w){return s.indexOf(w)>-1});
+  }
+
+  var terms=[], LT=(window.LOCAL_TERMS||{})[c];
+  if(cname){
+    terms=shuffle((LT||[cname+" new music",cname+" songs",cname+" new release"]).slice()).slice(0,4);
+    if(genre){terms.push(cname+" "+genre);terms.push(genre+" new");terms.push(genre+" "+yr)}
+    else shuffle(MIXW.slice()).slice(0,2).forEach(function(b){terms.push(cname+" "+b)});
+  } else {
+    terms=genre?[genre,genre+" new",genre+" "+yr,genre+" "+(yr-1)]:shuffle(MIXW.slice()).slice(0,5);
+  }
+
+  return popularArtists(c).then(function(chart){
+    var popIds={}, artists=[];
+    chart.forEach(function(x){if(x.artistId&&!popIds[x.artistId]){popIds[x.artistId]=1;artists.push(x.artistId)}});
+    var pick=shuffle(artists.slice(0,30)).slice(0,genre?10:6);
+
+    var termJobs=[];
+    terms.forEach(function(t){
+      var u="https://itunes.apple.com/search?media=music&entity=song&limit=100&term="+encodeURIComponent(t);
+      termJobs.push(J(u)); if(cq) termJobs.push(J(u+cq));
+    });
+    return Promise.all([
+      Promise.all(termJobs),
+      Promise.all(pick.map(function(id){return J("https://itunes.apple.com/lookup?id="+id+"&entity=album&limit=3&sort=recent")}))
+    ]).then(function(rr){
+      var albums=[];
+      rr[1].forEach(function(l){l.forEach(function(x){if(x.wrapperType==="collection"&&x.collectionId) albums.push(x.collectionId)})});
+      return (albums.length?J("https://itunes.apple.com/lookup?id="+albums.slice(0,18).join(",")+"&entity=song&limit=200"):Promise.resolve([]))
+        .then(function(popSongs){ return [rr[0],popSongs] });
+    });
+  }).then(function(r){
+    /* popular artist ids again (cached chart) */
+    return popularArtists(c).then(function(chart){
+      var popIds={}; chart.forEach(function(x){if(x.artistId) popIds[x.artistId]=1});
+      function isPop(x){return !!popIds[x.artistId]}
+
+      var seen={}, pool=[];
+      r[0].forEach(function(l){songs(l).forEach(function(x){
+        if(seen[x.trackId]||seenS[x.trackId]) return; seen[x.trackId]=1; pool.push(x);
+      })});
+      songs(r[1]).forEach(function(x){
+        if(seen[x.trackId]||seenS[x.trackId]) return; seen[x.trackId]=1; pool.push(x);
+      });
+
+      var N1=Math.round(N*.5), N2=Math.round(N*.4), N3=N-N1-N2;
+
+      function newest(list,n){
+        var win=[30,90,180,365,730,1460], cut="";
+        for(var i=0;i<win.length;i++){
+          cut=new Date(Date.now()-win[i]*864e5).toISOString();
+          if(list.filter(function(x){return x.releaseDate>=cut}).length>=n) break;
+        }
+        var rec=list.filter(function(x){return x.releaseDate>=cut});
+        return rec.length>=Math.min(n,4)?rec:list;
+      }
+
+      /* 50%: popular artists (from Apple's chart), their new songs */
+      var pop=pool.filter(isPop), gp=pop.filter(gmatch);
+      if(gp.length>=Math.min(N1,6)) pop=gp;
+      pop=shuffle(newest(pop,N1));
+
+      /* 40%: artists that are NOT in the chart, newest songs */
+      var unk=pool.filter(function(x){return !isPop(x)}), gu=unk.filter(gmatch);
+      if(gu.length>=Math.min(N2,6)) unk=gu;
+      unk.sort(function(a,b){return a.releaseDate<b.releaseDate?1:-1});
+      var fresh=unk.filter(function(x){return !seenA[x.artistName]});
+      unk=shuffle((fresh.length>=N2?fresh:unk).slice(0,Math.max(N2*3,15)));
+
+      var items=[], used={}, cnt={};
+      function take(list,n){
+        for(var i=0,got=0;i<list.length&&got<n;i++){
+          var x=list[i];
+          if(used[x.trackId]||(cnt[x.artistName]||0)>=2) continue;
+          used[x.trackId]=1; cnt[x.artistName]=(cnt[x.artistName]||0)+1; items.push(x); got++;
+        }
+      }
+      take(pop,N1);
+      take(unk,N2);
+      take(shuffle(pool.slice()),N3);              /* 10% random */
+      take(unk,N-items.length);                    /* fill if a group was short */
+      take(pop,N-items.length);
+      take(shuffle(pool.slice()),N-items.length);
+
+      if(items.length<Math.min(8,N)&&!again&&(shown.length||sart.length)){ls("shown","[]");ls("sart","[]");return mixSongs(c,N,genre,true)}
+      ls("shown",JSON.stringify(shown.concat(items.map(function(x){return x.trackId})).slice(-400)));
+      ls("sart",JSON.stringify(sart.concat(items.map(function(x){return x.artistName})).filter(function(a,i,arr){return arr.indexOf(a)===i}).slice(-300)));
+      return shuffle(items);
+    });
+  });
+}
+function mixSongsOldV5(c,N,genre,again){
+  var shown=getJ("shown",[]), sart=getJ("sart",[]), yr=new Date().getFullYear();
+  var seenS={}, seenA={}, famous=[];
+  shown.forEach(function(id){seenS[id]=1});
+  sart.forEach(function(a){seenA[a]=1});
+  Object.keys(COUNTRIES).forEach(function(k){(COUNTRIES[k].a||[]).forEach(function(a){famous.push(a.toLowerCase())})});
+  var cname=(c&&c!=="ww"&&COUNTRIES[c])?COUNTRIES[c].n:"";
+  var cq=cname?"&country="+c:"";
+  function J(u){return jsonp(u).then(function(d){return d.results||[]}).catch(function(){return []})}
+  function songs(l){return l.filter(function(x){return x.artistName&&x.previewUrl&&x.releaseDate&&x.trackId})}
+
+  var terms=[];
+  if(cname){
+    terms=shuffle((LOCAL_TERMS[c]||[cname+" new music",cname+" songs",cname+" artist",cname+" new release"]).slice()).slice(0,5);
+    if(genre) terms.push(cname+" "+genre);
+    else shuffle(MIXW.slice()).slice(0,2).forEach(function(b){terms.push(cname+" "+b)});
+  } else {
+    terms=genre?[genre,genre+" new",genre+" "+yr]:shuffle(MIXW.slice()).slice(0,5);
+  }
+  var rising=shuffle((RISING[c]||[]).slice()).slice(0,6);
+  var risingL=rising.map(function(a){return a.toLowerCase()});
+
+  var jobs=[];
+  terms.forEach(function(t){
+    var u="https://itunes.apple.com/search?media=music&entity=song&limit=100&term="+encodeURIComponent(t);
+    jobs.push(J(u));              /* no country store = much bigger catalog */
+    if(cq) jobs.push(J(u+cq));
+  });
+  rising.forEach(function(a){
+    jobs.push(J("https://itunes.apple.com/search?media=music&entity=song&attribute=artistTerm&limit=25&term="+encodeURIComponent(a)));
+  });
+
+  return Promise.all(jobs).then(function(r){
+    function isFamous(x){var n=x.artistName.toLowerCase();return famous.some(function(f){return n.indexOf(f)>-1})}
+    function isRising(x){var n=x.artistName.toLowerCase();return risingL.some(function(f){return n.indexOf(f)>-1})}
+    var seen={}, pool=[];
+    r.forEach(function(l){songs(l).forEach(function(x){
+      if(seen[x.trackId]||seenS[x.trackId]) return;
+      seen[x.trackId]=1; pool.push(x);
+    })});
+    /* drop the big famous names when enough remain */
+    var rest=pool.filter(function(x){return !isFamous(x)});
+    if(rest.length>=Math.min(N,12)) pool=rest;
+    /* newest releases first: widen the window only if needed */
+    var win=[30,90,180,365,730,1460], cut="";
+    for(var i=0;i<win.length;i++){
+      cut=new Date(Date.now()-win[i]*864e5).toISOString();
+      if(pool.filter(function(x){return x.releaseDate>=cut}).length>=N) break;
+    }
+    var recent=pool.filter(function(x){return x.releaseDate>=cut});
+    if(recent.length>=Math.min(N,8)) pool=recent;
+    pool=shuffle(pool);
+
+    var items=[], used={}, cnt={};
+    function take(list,n){
+      for(var i=0,got=0;i<list.length&&got<n;i++){
+        var x=list[i];
+        if(used[x.trackId]||(cnt[x.artistName]||0)>=2) continue;
+        used[x.trackId]=1; cnt[x.artistName]=(cnt[x.artistName]||0)+1; items.push(x); got++;
+      }
+    }
+    take(pool.filter(isRising),Math.round(N*.4));                          /* upcoming artists */
+    take(pool.filter(function(x){return !seenA[x.artistName]}),N-items.length); /* artists not shown before */
+    take(pool,N-items.length);
+
+    if(items.length<Math.min(8,N)&&!again&&(shown.length||sart.length)){ls("shown","[]");ls("sart","[]");return mixSongs(c,N,genre,true)}
+    ls("shown",JSON.stringify(shown.concat(items.map(function(x){return x.trackId})).slice(-400)));
+    ls("sart",JSON.stringify(sart.concat(items.map(function(x){return x.artistName})).filter(function(a,i,arr){return arr.indexOf(a)===i}).slice(-300)));
+    return shuffle(items);
+  });
+}
+function mixSongsOldV3(c,N,genre,again){
+  var plays=getJ("plays",{}), shown=getJ("shown",[]), sart=getJ("sart",[]);
+  var cq=(c&&c!=="ww")?"&country="+c:"", yr=new Date().getFullYear();
+  var seenS={}, seenA={};
+  shown.forEach(function(id){seenS[id]=1});
+  sart.forEach(function(a){seenA[a]=1});
+  Object.keys(plays).forEach(function(a){seenA[a]=1});
+  function J(u){return jsonp(u).then(function(d){return d.results||[]}).catch(function(){return []})}
+  function songs(l){return l.filter(function(x){return x.artistName&&x.previewUrl&&x.releaseDate&&x.trackId})}
+  var terms=genre?[genre,genre+" new",genre+" "+yr,genre+" "+(yr-1)]:shuffle(MIXW.slice()).slice(0,Math.max(4,Math.ceil(N/5)));
+  var favs=Object.keys(plays).sort(function(a,b){return plays[b]-plays[a]}).slice(0,2);
+  var oldIds=shuffle(shown.slice()).slice(0,6);
+  return Promise.all([
+    Promise.all(terms.map(function(t){return J("https://itunes.apple.com/search?media=music&entity=song&limit=120"+cq+"&term="+encodeURIComponent(t))})),
+    Promise.all(favs.map(function(a){return J("https://itunes.apple.com/search?media=music&entity=song&attribute=artistTerm&limit=50&term="+encodeURIComponent(a))})),
+    oldIds.length?J("https://itunes.apple.com/lookup?id="+oldIds.join(",")):Promise.resolve([])
+  ]).then(function(r){
+    var pool=[];
+    r[0].forEach(function(l){pool=pool.concat(songs(l))});
+    pool=pool.filter(function(x){return !seenS[x.trackId]});
+    /* only the newest releases: try 30 days, then widen until there is enough */
+    var win=[30,90,180,365,730], cut="";
+    for(var i=0;i<win.length;i++){
+      cut=new Date(Date.now()-win[i]*864e5).toISOString();
+      if(pool.filter(function(x){return x.releaseDate>=cut}).length>=N*2) break;
+    }
+    var recent=pool.filter(function(x){return x.releaseDate>=cut});
+    if(recent.length>=N) pool=recent;
+    pool=shuffle(pool);
+    /* artists you have not met: fetch their latest albums */
+    var ids=[], idSeen={};
+    pool.forEach(function(x){
+      if(x.artistId&&!seenA[x.artistName]&&!idSeen[x.artistId]&&ids.length<8){idSeen[x.artistId]=1;ids.push(x.artistId)}
+    });
+    return Promise.all(ids.map(function(id){return J("https://itunes.apple.com/lookup?id="+id+"&entity=album&limit=3&sort=recent"+cq)}))
+    .then(function(al){
+      var albums=[];
+      al.forEach(function(l){l.forEach(function(x){if(x.wrapperType==="collection"&&x.collectionId) albums.push(x.collectionId)})});
+      return albums.length?J("https://itunes.apple.com/lookup?id="+albums.slice(0,12).join(",")+"&entity=song&limit=200"+cq):[];
+    }).then(function(nw){
+      var y1=new Date(Date.now()-365*864e5).toISOString();
+      nw=songs(nw).filter(function(x){return !seenS[x.trackId]}).sort(function(a,b){return a.releaseDate<b.releaseDate?1:-1});
+      var nw1=nw.filter(function(x){return x.releaseDate>=y1});
+      if(nw1.length>=3) nw=nw1;
+      var N1=Math.round(N*.8), N2=Math.round(N*.1), N3=N-N1-N2;
+      var items=[], used={}, cnt={};
+      function take(list,n){
+        for(var i=0,got=0;i<list.length&&got<n;i++){
+          var x=list[i];
+          if(used[x.trackId]||(cnt[x.artistName]||0)>=2) continue;
+          used[x.trackId]=1; cnt[x.artistName]=(cnt[x.artistName]||0)+1; items.push(x); got++;
+        }
+      }
+      take(nw.filter(function(x){return !seenA[x.artistName]}),N2);   /* 10% latest songs of new artists */
+      take(pool,N1);                                                   /* 80% newest unseen songs */
+      var f0=items.length, fp=[];
+      r[1].forEach(function(l){fp=fp.concat(l)});
+      take(shuffle(songs(fp)),Math.ceil(N3/2));                        /* 10%: your favorites... */
+      take(shuffle(songs(r[2])),N3-(items.length-f0));                 /* ...mixed with old songs */
+      take(pool,N-items.length);
+      take(nw,N-items.length);
+      if(items.length<Math.min(8,N)&&!again&&(shown.length||sart.length)){ls("shown","[]");ls("sart","[]");return mixSongs(c,N,genre,true)}
+      ls("shown",JSON.stringify(shown.concat(items.map(function(x){return x.trackId})).slice(-400)));
+      ls("sart",JSON.stringify(sart.concat(items.map(function(x){return x.artistName})).filter(function(a,i,arr){return arr.indexOf(a)===i}).slice(-300)));
+      return shuffle(items);
+    });
+  });
+}
+function mixSongsOld(c,N,genre,again){
+  var plays=getJ("plays",{}), shown=getJ("shown",[]), sart=getJ("sart",[]);
+  var cq=(c&&c!=="ww")?"&country="+c:"", yr=new Date().getFullYear();
+  function pull(term,artist,country){
+    return jsonp("https://itunes.apple.com/search?media=music&entity=song"+(artist?"&attribute=artistTerm":"")+"&limit=50"+(country?cq:"")+"&term="+encodeURIComponent(term))
+      .then(function(d){return (d.results||[]).filter(function(x){return x.artistName&&x.previewUrl&&x.releaseDate&&x.trackId})})
+      .catch(function(){return []});
+  }
+  var terms=genre?[genre,genre+" new",genre+" "+yr,genre+" hits"]:shuffle(MIXW.slice()).slice(0,Math.max(4,Math.ceil(N/5)));
+  var favs=Object.keys(plays).sort(function(a,b){return plays[b]-plays[a]}).slice(0,2);
+  var oldIds=shuffle(shown.slice()).slice(0,6);
+  return Promise.all([
+    Promise.all(terms.map(function(t){return pull(t,false,true)})),
+    Promise.all(favs.map(function(a){return pull(a,true,false)})),
+    oldIds.length?jsonp("https://itunes.apple.com/lookup?id="+oldIds.join(",")).then(function(d){return (d.results||[]).filter(function(x){return x.previewUrl&&x.trackId})}).catch(function(){return []}):Promise.resolve([])
+  ]).then(function(r){
+    var seenS={},seenA={},pool=[];
+    shown.forEach(function(id){seenS[id]=1});
+    sart.forEach(function(a){seenA[a]=1});
+    Object.keys(plays).forEach(function(a){seenA[a]=1});
+    r[0].forEach(function(l){pool=pool.concat(l)});
+    pool=shuffle(pool.filter(function(x){return !seenS[x.trackId]}));
+    var cut=new Date(Date.now()-540*864e5).toISOString();
+    var recent=pool.filter(function(x){return x.releaseDate>=cut});
+    if(recent.length>=N) pool=recent;
+    var N1=Math.round(N*.8), N2=Math.round(N*.1), N3=N-N1-N2;
+    var items=[], used={}, cnt={};
+    function take(list,n){
+      for(var i=0,got=0;i<list.length&&got<n;i++){
+        var x=list[i];
+        if(used[x.trackId]||(cnt[x.artistName]||0)>=2) continue;
+        used[x.trackId]=1; cnt[x.artistName]=(cnt[x.artistName]||0)+1; items.push(x); got++;
+      }
+    }
+    take(pool.filter(function(x){return !seenA[x.artistName]}),N2);   /* 10% brand-new artists */
+    take(pool,N1);                                                      /* 80% new songs */
+    var f0=items.length, fp=[];
+    r[1].forEach(function(l){fp=fp.concat(l)});
+    take(shuffle(fp),Math.ceil(N3/2));                                  /* 10%: what you play most... */
+    take(shuffle(r[2].slice()),N3-(items.length-f0));                   /* ...mixed with old songs */
+    take(pool,N-items.length);
+    if(items.length<Math.min(8,N)&&!again&&(shown.length||sart.length)){ls("shown","[]");ls("sart","[]");return mixSongs(c,N,genre,true)}
+    ls("shown",JSON.stringify(shown.concat(items.map(function(x){return x.trackId})).slice(-400)));
+    ls("sart",JSON.stringify(sart.concat(items.map(function(x){return x.artistName})).filter(function(a,i,arr){return arr.indexOf(a)===i}).slice(-300)));
+    return shuffle(items);
+  });
+}
+/* ================= Artist picker + personal feed ================= */
+var CONT_OF={bi:"af",rw:"af",ke:"af",ug:"af",tz:"af",cd:"af",ng:"af",gh:"af",za:"af",eg:"af",in:"as",jp:"as",kr:"as",ph:"as",id:"as",tr:"as",sa:"as",ae:"as",gb:"eu",fr:"eu",de:"eu",es:"eu",it:"eu",ru:"eu",pl:"eu",nl:"eu",se:"eu",us:"na",ca:"na",mx:"na",jm:"na",br:"sa",co:"sa",ar:"sa",au:"oc"};
+var CONT_N={af:"Africa",as:"Asia",eu:"Europe",na:"North America",sa:"South America",oc:"Oceania"};
+var NEIGH={rw:["bi","ug","tz","cd","ke"],bi:["rw","tz","cd","ug","ke"],ke:["ug","tz","rw","bi"],ug:["ke","rw","tz","cd"],tz:["ke","ug","rw","bi","cd"],cd:["rw","bi","ug","tz"],ng:["gh"],gh:["ng"],us:["ca","mx"],ca:["us"],mx:["us","co"],gb:["fr","nl"],fr:["gb","de","es","it"],de:["fr","nl","pl"],es:["fr","it"],it:["fr","es"]};
+/* extra names added to your lists - edit freely */
+var EXTRA_A={
+  rw:["Kenny Sol","Chriss Eazy","Bwiza","Ariel Wayz","Riderman","Juno Kizigenza","Social Mula","Platini P","Davis D","Alyn Sano","Yvan Buravan","Israel Mbonyi","Bushali","Kivumbi King","Danny Nanone"],
+  ke:["Bien","Nviiri the Storyteller","Wakadinali","Fena Gitu","Bahati","Willy Paul","Femi One","Mejja","Nameless"],
+  ug:["Azawi","Joshua Baraka","Spice Diana","Fik Fameica","Pallaso","Winnie Nwagi"],
+  tz:["Marioo","Nandy","Alikiba","Jux","Mbosso","Rosa Ree","Joh Makini"],
+  ng:["Ayra Starr","Tems","Davido","Omah Lay","Fireboy DML","Ruger","Joeboy","Kizz Daniel"],
+  za:["Nasty C","Cassper Nyovest","Sjava","Musa Keys","Uncle Waffles","Makhadzi","Kelvin Momo"],
+  gh:["King Promise","Kuami Eugene","Gyakie","Kidi"],
+  cd:["Gaz Mawete"]
+};
+function getPicks(){return getJ("picks",[])}
+function artistsOf(keys){
+  var o=[],s={};
+  keys.forEach(function(k){
+    var i=COUNTRIES[k]; if(!i||i.g) return;
+    (i.a||[]).concat(EXTRA_A[k]||[]).forEach(function(a){if(!s[a]){s[a]=1;o.push(a)}});
+  });
+  return o;
+}
+function openPicker(c){
+  var el=$("apk"); if(!el){el=document.createElement("div");el.id="apk";el.setAttribute("role","dialog");document.body.appendChild(el)}
+  var sel={}; getPicks().forEach(function(a){sel[a]=1});
+  var had=Object.keys(sel).length>0;
+  var S={c:COUNTRIES[c]?c:"ww",tab:"local",cont:CONT_OF[c]||"af"};
+  var tmr=0, qid=0;
+
+  function listFor(){
+    var keys;
+    if(S.tab==="local") keys=[S.c];
+    else if(S.tab==="near") keys=NEIGH[S.c]||Object.keys(CONT_OF).filter(function(k){return CONT_OF[k]===CONT_OF[S.c]&&k!==S.c}).slice(0,5);
+    else if(S.tab==="cont") keys=Object.keys(CONT_OF).filter(function(k){return CONT_OF[k]===S.cont});
+    else keys=["ww","us","gb","kr","es","br","co","fr","jm","au","ng","za"];
+    return artistsOf(keys);
+  }
+  function chips(arr){
+    return arr.map(function(a){return '<button type="button" class="chip pkc" data-a="'+esc(a)+'" aria-pressed="'+(sel[a]?"true":"false")+'">'+esc(a)+'</button>'}).join("");
+  }
+  function sync(){
+    var names=Object.keys(sel), n=names.length;
+    var all=el.querySelectorAll(".pkc");
+    for(var i=0;i<all.length;i++) all[i].setAttribute("aria-pressed",sel[all[i].dataset.a]?"true":"false");
+    $("pkm").innerHTML=n?names.map(function(a){return '<button type="button" class="chip pkc" data-a="'+esc(a)+'" aria-pressed="true">'+esc(a)+' ✕</button>'}).join(""):'<span class="pk-empty">Nothing picked yet. Search above or tap names below.</span>';
+    $("pkn").textContent=n+" selected"+(n<3?" · pick at least 3":"");
+    $("pkd").disabled=n<3;
+  }
+  function drawShell(){
+    el.innerHTML='<div class="pk-top">'+
+        '<h2>Pick your favorite artists</h2>'+
+        '<p>Search any artist, or tap names below. Pick at least 3.</p>'+
+        '<input id="pka" type="search" placeholder="Search an artist" autocomplete="off">'+
+        '<div class="pk-res" id="pkr"></div>'+
+        '<div class="pk-mine" id="pkm"></div>'+
+      '</div>'+
+      '<div class="pk-in" id="pkb"></div>'+
+      '<div class="pk-bar"><span id="pkn"></span><button type="button" class="chip" id="pks">'+(had?"Cancel":"Skip")+'</button><button type="button" class="btn" id="pkd">Done</button></div>';
+    el.classList.add("on");
+    drawBody();
+  }
+  function drawBody(){
+    var tabs=[["local","My country"],["near","Neighbors"],["cont","Continent"],["world","World"]];
+    var opts=Object.keys(COUNTRIES).map(function(k){return '<option value="'+k+'"'+(k===S.c?" selected":"")+'>'+esc(COUNTRIES[k].n)+'</option>'}).join("");
+    var arr=listFor();
+    var contRow="";
+    if(S.tab==="cont") contRow='<div class="pk-tabs">'+Object.keys(CONT_N).map(function(k){return '<button type="button" class="chip" data-ct="'+k+'" aria-pressed="'+(S.cont===k)+'">'+CONT_N[k]+'</button>'}).join("")+'</div>';
+    $("pkb").innerHTML=
+      '<div class="pk-c"><label for="pkc">Your country</label><select id="pkc">'+opts+'</select></div>'+
+      '<div class="pk-tabs">'+tabs.map(function(t){return '<button type="button" class="chip" data-tab="'+t[0]+'" aria-pressed="'+(S.tab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>'+
+      contRow+
+      '<div class="pk-list">'+(arr.length?chips(arr):'<p class="msg">No names listed here yet. Use the search above.</p>')+'</div>';
+    sync();
+  }
+  function doSearch(q){
+    var id=++qid, r=$("pkr");
+    if(q.length<2){r.innerHTML="";return}
+    r.innerHTML='<p class="msg" style="padding:8px 0">Searching…</p>';
+    itunes(q,"music","musicArtist",8).then(function(l){
+      if(id!==qid) return;
+      var seen={}, rows=[];
+      l.forEach(function(x){
+        var n=x.artistName; if(!n||seen[n]) return; seen[n]=1;
+        rows.push('<button type="button" class="pk-r" data-add="'+esc(n)+'"><b>'+esc(n)+'</b><span>'+(sel[n]?"✓ Added":esc(x.primaryGenreName||"Artist"))+'</span></button>');
+      });
+      r.innerHTML=rows.length?rows.join(""):'<p class="msg" style="padding:8px 0">No artist found.</p>';
+    }).catch(function(){
+      if(id===qid) r.innerHTML='<p class="msg" style="padding:8px 0">Could not search. Check your connection.</p>';
+    });
+  }
+
+  el.onclick=function(e){
+    var b=e.target.closest&&e.target.closest("button"); if(!b) return;
+    if(b.dataset.add){sel[b.dataset.add]=1;$("pka").value="";$("pkr").innerHTML="";sync();return}
+    if(b.classList.contains("pkc")){var a=b.dataset.a; if(sel[a]) delete sel[a]; else sel[a]=1; sync(); return}
+    if(b.dataset.tab){S.tab=b.dataset.tab; drawBody(); return}
+    if(b.dataset.ct){S.cont=b.dataset.ct; drawBody(); return}
+    if(b.id==="pks"){ if(!had) ls("picks_skip","1"); el.classList.remove("on"); if(!had) loadNear(S.c); return}
+    if(b.id==="pkd"){
+      var names=Object.keys(sel); if(names.length<3) return;
+      ls("picks",JSON.stringify(names)); ls("country",S.c); ls("picks_skip","");
+      el.classList.remove("on"); loadNear(S.c);
+    }
+  };
+  el.onchange=function(e){ if(e.target.id==="pkc"){S.c=e.target.value; S.cont=CONT_OF[S.c]||S.cont; drawBody()} };
+  el.oninput=function(e){
+    if(e.target.id==="pka"){
+      clearTimeout(tmr);
+      var v=e.target.value.trim();
+      tmr=setTimeout(function(){doSearch(v)},300);
+    }
+  };
+  drawShell();
+}
+function openPickerOld(c){
+  var el=$("apk"); if(!el){el=document.createElement("div");el.id="apk";el.setAttribute("role","dialog");document.body.appendChild(el)}
+  var sel={}; getPicks().forEach(function(a){sel[a]=1});
+  var had=Object.keys(sel).length>0;
+  var S={c:COUNTRIES[c]?c:"ww",tab:"local",cont:CONT_OF[c]||"af"};
+
+  function listFor(){
+    var keys;
+    if(S.tab==="local") keys=[S.c];
+    else if(S.tab==="near") keys=NEIGH[S.c]||Object.keys(CONT_OF).filter(function(k){return CONT_OF[k]===CONT_OF[S.c]&&k!==S.c}).slice(0,5);
+    else if(S.tab==="cont") keys=Object.keys(CONT_OF).filter(function(k){return CONT_OF[k]===S.cont});
+    else keys=["ww","us","gb","kr","es","br","co","fr","jm","au","ng","za"];
+    return artistsOf(keys);
+  }
+  function chips(arr){
+    return arr.map(function(a){return '<button type="button" class="chip pkc" data-a="'+esc(a)+'" aria-pressed="'+(sel[a]?"true":"false")+'">'+esc(a)+'</button>'}).join("");
+  }
+  function sync(){
+    var n=Object.keys(sel).length;
+    var all=el.querySelectorAll(".pkc");
+    for(var i=0;i<all.length;i++) all[i].setAttribute("aria-pressed",sel[all[i].dataset.a]?"true":"false");
+    $("pkm").innerHTML=n?chips(Object.keys(sel)):'<p class="msg" style="padding:6px 0">Nothing picked yet.</p>';
+    $("pkn").textContent=n+" selected"+(n<3?" · pick at least 3":"");
+    $("pkd").disabled=n<3;
+  }
+  function drawAll(){
+    var tabs=[["local","My country"],["near","Neighbors"],["cont","Continent"],["world","World"]];
+    var opts=Object.keys(COUNTRIES).map(function(k){return '<option value="'+k+'"'+(k===S.c?" selected":"")+'>'+esc(COUNTRIES[k].n)+'</option>'}).join("");
+    var arr=listFor();
+    var contRow="";
+    if(S.tab==="cont") contRow='<div class="pk-tabs">'+Object.keys(CONT_N).map(function(k){return '<button type="button" class="chip" data-ct="'+k+'" aria-pressed="'+(S.cont===k)+'">'+CONT_N[k]+'</button>'}).join("")+'</div>';
+    el.innerHTML='<div class="pk-in">'+
+      '<h2 style="margin-top:8px">Pick your favorite artists</h2>'+
+      '<p>Choose at least 3. Your feed will play songs from them. You can change this anytime.</p>'+
+      '<div class="pk-add"><input id="pka" type="search" placeholder="Search any artist…" autocomplete="off"></div><div class="pk-list" id="pkr"></div>' +
+'<div class="pk-c"><label for="pkc">Your country</label><select id="pkc">' + opts + '</select></div>' +
+      '<div class="pk-tabs">'+tabs.map(function(t){return '<button type="button" class="chip" data-tab="'+t[0]+'" aria-pressed="'+(S.tab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>'+
+      contRow+
+      '<div class="pk-list">'+(arr.length?chips(arr):'<p class="msg">No artists listed here yet. Add one below.</p>')+'</div>'+
+      ''+
+      '<h3>Your picks</h3><div class="pk-list" id="pkm"></div>'+
+    '</div>'+
+    '<div class="pk-bar"><span id="pkn"></span><button type="button" class="chip" id="pks">'+(had?"Cancel":"Skip")+'</button><button type="button" class="btn" id="pkd">Done</button></div>';
+    el.classList.add("on"); sync();
+  }
+  function addTyped(){
+    var v=($("pka").value||"").trim();
+    if(v.length<2) return;
+    sel[v]=1; $("pka").value=""; sync();
+  }
+  el.onclick=function(e){
+    var b=e.target.closest&&e.target.closest("button"); if(!b) return;
+    if(b.classList.contains("pkc")){var a=b.dataset.a; if(sel[a]) delete sel[a]; else sel[a]=1; sync(); return}
+    if(b.dataset.tab){S.tab=b.dataset.tab; drawAll(); return}
+    if(b.dataset.ct){S.cont=b.dataset.ct; drawAll(); return}
+    if(b.id==="pkab"){addTyped(); return}
+    if(b.id==="pks"){ if(!had) ls("picks_skip","1"); el.classList.remove("on"); if(!had) loadNear(S.c); return}
+    if(b.id==="pkd"){
+      var names=Object.keys(sel); if(names.length<3) return;
+      ls("picks",JSON.stringify(names)); ls("country",S.c); ls("picks_skip","");
+      el.classList.remove("on"); loadNear(S.c);
+    }
+  };
+  el.onchange=function(e){ if(e.target.id==="pkc"){S.c=e.target.value; S.cont=CONT_OF[S.c]||S.cont; drawAll()} };
+  var pkT=null;
+el.oninput=function(e){
+  if(e.target.id!=="pka") return;
+  var q=e.target.value.trim(), box=$("pkr");
+  clearTimeout(pkT);
+  if(q.length<2){box.innerHTML="";return}
+  box.innerHTML='<p class="msg" style="padding:6px 0">Searching…</p>';
+  pkT=setTimeout(function(){
+    jsonp("https://itunes.apple.com/search?media=music&entity=musicArtist&limit=12&term="+encodeURIComponent(q))
+      .then(function(d){
+        var seen={}, l=[];
+        (d.results||[]).forEach(function(x){if(x.artistName&&!seen[x.artistName]){seen[x.artistName]=1;l.push(x.artistName)}});
+        var cur=$("pkr"); if(!cur||$("pka").value.trim()!==q) return;
+        cur.innerHTML=l.length?chips(l):'<p class="msg" style="padding:6px 0">No artist found.</p>';
+        sync();
+      }).catch(function(){var cur=$("pkr");if(cur)cur.innerHTML='<p class="msg" style="padding:6px 0">Search failed. Check your connection.</p>'});
+  },350);
+};
+el.onkeydown=function(e){ if(e.key==="Enter"&&e.target.id==="pka"){e.preventDefault();e.target.blur()} };
+  drawAll();
+}
+
+function normA(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+/* 3 to 5 random songs from each of up to 8 picked artists */
+function feedSongs(picks){
+  var fs=getJ("fshown",[]), fseen={}; fs.forEach(function(id){fseen[id]=1});
+  var chosen=shuffle(picks.slice()).slice(0,8);
+  return Promise.all(chosen.map(function(a){
+    return jsonp("https://itunes.apple.com/search?media=music&entity=song&attribute=artistTerm&limit=60&term="+encodeURIComponent(a))
+      .then(function(d){
+        var na=normA(a), seenT={};
+        var l=(d.results||[]).filter(function(x){
+          if(!x.previewUrl||!x.trackId||!x.artistName||!x.releaseDate) return false;
+          var ok=x.artistName.split(/\s*(?:,|&|\/|\bfeat\.?|\bft\.?|\bwith\b|\bx\b|\band\b)\s*/i).some(function(p){return normA(p)===na});
+          if(!ok) return false;
+          var k=normA(String(x.trackName).replace(/\(.*?\)|\[.*?\]/g,""));
+          if(seenT[k]) return false; seenT[k]=1; return true;
+        });
+        var n=3+Math.floor(Math.random()*3);
+        var unseen=shuffle(l.filter(function(x){return !fseen[x.trackId]}));
+        var seen=shuffle(l.filter(function(x){return fseen[x.trackId]}));
+        return unseen.concat(seen).slice(0,n);
+      }).catch(function(){return []});
+  })).then(function(r){
+    var items=[]; r.forEach(function(l){items=items.concat(l)});
+    ls("fshown",JSON.stringify(fs.concat(items.map(function(x){return x.trackId})).slice(-300)));
+    return shuffle(items);
+  });
+}
+
 function loadNear(cc){
+  out.innerHTML='<p class="msg">Finding your country…</p>';
+  (cc?Promise.resolve(cc):detectCountry()).then(function(c){
+    if(mode!=="near") return;
+    var opts=Object.keys(COUNTRIES).map(function(k){return '<option value="'+k+'"'+(k===c?" selected":"")+'>'+COUNTRIES[k].n+'</option>'}).join("");
+    out.innerHTML='<div class="near"><label for="cs">Showing music from</label><select id="cs">'+opts+'</select></div><div id="nr"><p class="msg">Loading…</p></div>';
+    $("cs").onchange=function(){ls("country",this.value);loadNear(this.value)};
+    var pk=getPicks();
+    if(!pk.length&&!ls("picks_skip")){openPicker(c);$("nr").innerHTML="";return}
+    return (pk.length?feedSongs(pk).then(function(it){return it.length>=6?it:mixSongs(c,24)}):mixSongs(c,24)).then(function(items){
+      var nr=$("nr"); if(!nr||mode!=="near") return;
+      render(items,"song",nr);
+      var pl=getJ("plays",{}), f=Object.keys(pl).sort(function(a,b){return pl[b]-pl[a]}).slice(0,2);
+      if(pk.length){var n=document.createElement("p");n.className="msg";n.innerHTML="Your feed: "+esc(pk.slice(0,3).join(", "))+(pk.length>3?" +"+(pk.length-3):"")+' &nbsp;<button class="chip" id="chg" type="button">Change artists</button>';nr.insertBefore(n,nr.firstChild);$("chg").onclick=function(){openPicker(c)}}
+    }).catch(function(){var nr=$("nr");if(nr)nr.innerHTML='<p class="msg">Could not load songs. Check your connection.</p>'});
+  });
+}
+function loadNearOld2(cc){
   out.innerHTML='<p class="msg">Finding your country…</p>';
   (cc?Promise.resolve(cc):detectCountry()).then(function(c){
     if(mode!=="near") return;
@@ -676,6 +1642,13 @@ function openGenre(key,push){
   out.innerHTML='<p class="msg">Loading '+esc(g.n)+'…</p>';
   detectCountry().then(function(c){
     var info=COUNTRIES[c];
+    return mixSongs(c,24,g.t).then(function(items){
+      if(mode!=="genre") return;
+      var opts=Object.keys(COUNTRIES).map(function(k){return '<option value="'+k+'"'+(k===c?" selected":"")+'>'+COUNTRIES[k].n+'</option>'}).join("");
+      out.innerHTML='<h2>'+esc(g.n)+'</h2><div class="near"><label for="cs">Showing first</label><select id="cs">'+opts+'</select></div><div id="gr"></div>';
+      $("cs").onchange=function(){ls("country",this.value);openGenre(key,false)};
+      render(items,"song",$("gr"));
+    });
     var jobs=[itunes(g.t+" "+info.n,"music","song",30).catch(function(){return []})];
     info.a.forEach(function(a){jobs.push(itunes(a+" "+g.t,"music","song",20).catch(function(){return []}))});
     jobs.push(itunes(g.t,"music","song",40).catch(function(){return []}));
@@ -944,6 +1917,7 @@ function djFill(){
   var tok=DJ.token, g=GENRES[$("djg").value];
   var cp=DJ.c?Promise.resolve(DJ.c):detectCountry().then(function(c){DJ.c=c;return c});
   return cp.then(function(c){
+    return mixSongs(c,16,g?g.t:"").then(function(l){return [l]});
     var info=COUNTRIES[c], a=shuffle(info.a.slice()), jobs=[];
     if(g){
       jobs.push(itunes(g.t+" "+info.n,"music","song",25));
@@ -1039,7 +2013,8 @@ function moreSongs(quiet){
   detectCountry().then(function(c){
     var info=COUNTRIES[c], a=shuffle(info.a.slice());
     var g=GENRES[location.pathname.replace(/\/+$/,"").split("/").pop().toLowerCase()];
-    var q=g?[g.t+" "+info.n, a[0]+" "+g.t]:[a[0], a[1]||a[0]];
+    return mixSongs(c, 20, g ? g.t : "").then(function(l) { return [l] });
+    var q = g ? [g.t + " " + info.n, a[0] + " " + g.t] : [a[0], a[1] || a[0]];
     return Promise.all(q.map(function(t){return itunes(t,"music","song",25).catch(function(){return []})}));
   }).then(function(r){
     var have={}; PQ.forEach(function(x){have[x.trackId]=1});
@@ -1422,7 +2397,34 @@ document.body.appendChild(chEl);
 var CHS={scope:"local",c:"ww"}, CHC={};
 function fmt(n){return Number(n||0).toLocaleString()}
 
+function pubDay(){return Math.floor((Date.now()-14*36e5)/864e5)}
 function chFetch(scope){
+  var day=pubDay(), key=day+":"+scope, hit=CHC[key];
+  if(hit) return Promise.resolve(hit.d);
+  if(!DB_URL){
+    var wk0=weekKey();
+    return Promise.resolve({song:getJ("chart:"+wk0+":"+scope+":song",{}),artist:getJ("chart:"+wk0+":"+scope+":artist",{})});
+  }
+  var url=DB_URL+"/snap/"+day+"/"+scope+".json";
+  var done=function(d){d=d||{};CHC[key]={t:Date.now(),d:d};return d};
+  return fetch(url).then(function(r){return r.json()}).then(function(s){
+    if(s&&s.wk) return done(s);
+    var wk=weekKey(), q="?orderBy=%22n%22&limitToLast=20";
+    return Promise.all(["song","artist"].map(function(t){
+      return fetch(DB_URL+"/chart/"+wk+"/"+scope+"/"+t+".json"+q).then(function(r){return r.json()}).catch(function(){return false});
+    })).then(function(a){
+      if(a[0]===false||a[1]===false) throw new Error("live");
+      var snap={wk:wk,t:Date.now()};
+      if(a[0]&&!a[0].error) snap.song=a[0];
+      if(a[1]&&!a[1].error) snap.artist=a[1];
+      return fetch(url,{method:"PUT",body:JSON.stringify(snap)}).then(function(r){
+        if(r.ok) return done(snap);
+        return fetch(url).then(function(r2){return r2.json()}).then(function(s2){return done(s2&&s2.wk?s2:snap)});
+      }).catch(function(){return done(snap)});
+    });
+  });
+}
+function chFetchOld(scope){
   var wk=weekKey(), key=wk+scope, hit=CHC[key];
   if(DB_URL&&hit&&Date.now()-hit.t<30000) return Promise.resolve(hit.d);
   var p=DB_URL
@@ -1494,7 +2496,7 @@ function chOpen(){
       '<div class="ch-t"><b>Weekly chart</b><span>Week '+esc(wn)+(DB_URL?'':' · this device')+'</span></div>'+
       '<button class="ib" id="chi" type="button" aria-label="How points work"><b style="font:600 17px/1 var(--font)">i</b></button></div>'+
       '<div class="seg" role="group" aria-label="Region"><button type="button" data-s="local">Local · '+esc(COUNTRIES[c].n)+'</button><button type="button" data-s="world">International</button></div></div>'+
-      '<div class="ch-info" id="chinfo" hidden>1 point for 10 seconds of listening and 2 more for listening to most of a song. Artists collect the points of all their songs. The chart restarts every week.</div>'+
+      '<div class="ch-info" id="chinfo" hidden>1 point for 10 seconds of listening and 2 more for listening to most of a song. Artists collect the points of all their songs. The chart updates every day at 4:00 PM Rwanda time and restarts every week.</div>'+
       '<div id="chbody"></div></div>';
     chEl.classList.add("on"); document.body.style.overflow="hidden"; chEl.scrollTop=0;
     $("chb").onclick=function(){chClose(false)};
@@ -1584,12 +2586,99 @@ function route(){
   ROUTING=false;
 }
 
-/* Share button next to Search */
+/* Header search (YouTube style) */
 (function(){
-  var b=document.createElement("button");
-  b.type="button"; b.className="btn"; b.textContent="Share";
-  b.style.background="var(--tint)"; b.style.color="var(--ink)";
-  $("f").appendChild(b);
+  var bar=$("sbar"), hq=$("hq"), hist=$("shist");
+  var CLOCK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  function load(){try{return JSON.parse(localStorage.getItem("mf_hist")||"[]")}catch(e){return[]}}
+  function save(q){try{var a=load().filter(function(x){return x.toLowerCase()!==q.toLowerCase()});a.unshift(q);localStorage.setItem("mf_hist",JSON.stringify(a.slice(0,8)))}catch(e){}}
+  function draw(){
+    var v=hq.value.trim().toLowerCase();
+    var a=load().filter(function(x){return !v||x.toLowerCase().indexOf(v)>-1});
+    hist.innerHTML="";
+    a.forEach(function(x){
+      var b=document.createElement("button");
+      b.type="button"; b.className="sh"; b.dataset.q=x;
+      b.innerHTML=CLOCK+"<span></span>"; b.lastChild.textContent=x;
+      hist.appendChild(b);
+    });
+    hist.hidden=!a.length;
+  }
+  function open(){bar.hidden=false;hq.placeholder=PH[mode]||"Search songs and podcasts";hq.value=$("q").value;draw();hq.focus();hq.select()}
+  function close(){bar.hidden=true;hist.hidden=true;hq.blur()}
+  function go(q){
+    q=q.trim(); if(!q) return;
+    $("q").value=q; save(q); close();
+    if(mode==="near"||mode==="vote") document.querySelector('.chip[data-m="song"]').click();
+    else search();
+  }
+  var ICO={
+    artist:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+    song:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+    find:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+  };
+  var stok=0, stm=null;
+  function srow(icon,label,sub,q){
+    var b=document.createElement("button");
+    b.type="button"; b.className="sh"; b.dataset.q=q;
+    b.innerHTML=icon+"<span><b></b><small></small></span>";
+    b.querySelector("b").textContent=label;
+    b.querySelector("small").textContent=sub||"";
+    return b;
+  }
+  function suggest(){
+    var v=hq.value.trim();
+    clearTimeout(stm);
+    if(!v){stok++;draw();return}
+    var my=++stok;
+    stm=setTimeout(function(){
+      getCC().then(function(cc){
+        var c=(cc&&cc!=="ww")?"&country="+cc:"";
+        function get(media,entity,n){
+          return jsonp("https://itunes.apple.com/search?media="+media+"&entity="+entity+"&limit="+n+c+"&term="+encodeURIComponent(v))
+            .then(function(d){return d.results||[]}).catch(function(){return[]});
+        }
+        var jobs=(mode==="podcast"||mode==="episode")?[get("podcast","podcast",6)]
+          :mode==="movie"?[get("movie","movie",6)]
+          :[get("music","musicArtist",4),get("music","song",10)];
+        return Promise.all(jobs).then(function(r){
+          if(my!==stok||bar.hidden) return;
+          var list=[],seen={};
+          function add(key,el){if(!seen[key]&&list.length<5){seen[key]=1;list.push(el)}}
+          var recent=load().filter(function(x){return x.toLowerCase().indexOf(v.toLowerCase())>-1&&x.toLowerCase()!==v.toLowerCase()});
+          if(recent[0]) add("r"+recent[0],srow(ICO.find,recent[0],"Recent search",recent[0]));
+          if(mode==="podcast"||mode==="episode"){
+            r[0].forEach(function(p){add("p"+p.collectionName,srow(ICO.find,p.collectionName,p.artistName,p.collectionName))});
+          }else if(mode==="movie"){
+            r[0].forEach(function(p){add("m"+p.trackName,srow(ICO.find,p.trackName,(p.releaseDate||"").slice(0,4),p.trackName))});
+          }else{
+            r[0].slice(0,2).forEach(function(a){add("a"+a.artistName,srow(ICO.artist,a.artistName,"Artist",a.artistName))});
+            r[1].forEach(function(s){add("s"+s.trackName+s.artistName,srow(ICO.song,s.trackName,s.artistName,s.trackName+" "+s.artistName))});
+            r[0].slice(2).forEach(function(a){add("a"+a.artistName,srow(ICO.artist,a.artistName,"Artist",a.artistName))});
+          }
+          recent.slice(1).forEach(function(x){if(list.length<3) add("r"+x,srow(ICO.find,x,"Recent search",x))});
+          hist.innerHTML="";
+          list.forEach(function(el){hist.appendChild(el)});
+          hist.hidden=!list.length;
+        });
+      });
+    },250);
+  }
+  $("sbtn").onclick=open;
+  $("sback").onclick=close;
+  $("sclr").onclick=function(){hq.value="";hq.focus();draw()};
+  bar.onsubmit=function(e){e.preventDefault();go(hq.value)};
+  hq.oninput=suggest;
+  hist.onclick=function(e){var b=e.target.closest(".sh");if(b) go(b.dataset.q)};
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!bar.hidden) close();
+    else if(e.key==="/"&&bar.hidden&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();open()}
+  });
+})();
+
+/* Share icon */
+(function(){
+  var b=$("shr");
   b.onclick=function(){
     var u=(location.origin&&location.origin!=="null"?location.origin:"")+(CURPATH||"/");
     if(navigator.share){navigator.share({title:"menya finder",url:u}).catch(function(){})}
@@ -1597,7 +2686,8 @@ function route(){
     else toast(u);
   };
 })();
-window.onpopstate=function(){
+window.onpopstate = function() {
+    if (maBack()) return;
   if(typeof chEl!=="undefined"&&chEl.classList.contains("on")){
     chHide();
     if(chAfter){ chAfter=false; djStart(); }
@@ -1641,7 +2731,7 @@ route();
   window.addEventListener("beforeinstallprompt",function(e){
     e.preventDefault();dp=e;b.hidden=false;
   });
-  if(ios)b.hidden=false;
+  b.hidden=false;
   b.addEventListener("click",function(){
     if(dp){
       dp.prompt();
@@ -1661,7 +2751,7 @@ route();
 #coach svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #coach p{position:absolute;left:24px;right:24px;top:46%;margin:0;text-align:center;color:#fff;font:500 22px/1.5 var(--font)}
 #coach small{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 32px);text-align:center;color:#bbb;font:500 14px var(--font)}
-body.coach #inst{z-index:100001;background:#fff;color:#000}
+body.coach #inst{z-index:100001;background:none;color:#fff}
 </style>
 <script>
 (function(){
