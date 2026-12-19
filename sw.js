@@ -1,5 +1,5 @@
 /* menya finder: minimal service worker (makes the app installable and keeps the shell available offline) */
-var V = "menya-finder-v1";
+var V = "menya-finder-v2";
 var SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/favicon.svg"];
 
 self.addEventListener("install", function (e) {

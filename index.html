@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>menya finder</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.webp" type="image/webp">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+#splash{position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash img{width:150px;height:150px;display:block}
+#splash .by{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 36px);text-align:center;color:#9a9aa2;font:500 13px/18px "Figtree",-apple-system,Roboto,Arial,sans-serif;letter-spacing:.02em}
+#splash .by b{display:block;color:#fff;font-weight:700;font-size:15px;letter-spacing:.04em;margin-top:2px}
+
+</style>
 <meta name="description" content="Search songs, podcasts and movie trailers, and vote for your favourites every week.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,6 +39,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hdr b{font:500 18px/24px var(--font);letter-spacing:-.01em}
 .ib{border:0;background:var(--tint);color:var(--ink);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
 .hdr .ib{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+.hdr #inst{right:64px}
+#inst[hidden]{display:none}
+@media(min-width:1024px){.hdr #inst{right:80px}}
 .nav{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;max-width:1100px;margin:0 auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .chip{flex:none;border:0;background:var(--tint);color:var(--ink);font:500 15px/20px var(--font);padding:9px 16px;border-radius:99px}
@@ -43,7 +62,7 @@ input:focus,select:focus{border-color:var(--ink)}
 select{width:auto;padding-right:36px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
 .btn{border:0;background:var(--ink);color:var(--bg);font:600 16px/24px var(--font);padding:12px 18px;border-radius:10px;min-height:48px;flex:none}
 .near{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 24px;color:var(--mute)}
-.near select{min-height:40px;padding-top:7px;padding-bottom:7px;color:var(--ink)}
+.near select{min-height:40px;padding-top:7px;padding-bottom:7px;color:var(--ink);flex:1 1 0;min-width:0;width:auto;text-overflow:ellipsis}
 
 .grid{display:grid;gap:28px 16px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 @media(min-width:800px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:32px 20px}}
@@ -97,7 +116,7 @@ body.pl .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 #dj{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--bg);border-top:1px solid var(--divider);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:none}
 #dj.on{display:block}
 .dji{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-#dj{overflow:hidden}
+#dj{overflow:visible}
 .djt{display:flex;align-items:center;gap:12px}
 .djt img{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--tint);flex:none}
 .djt>div{flex:1;min-width:0}
@@ -159,28 +178,12 @@ body.dj #chart .ch-in,body.pl #chart .ch-in{padding-bottom:260px}
 #chart .cr:hover{background:var(--tint)}
 }
 </style>
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="menya finder">
-<style>
-.hdr #ins{right:64px}
-#ins[hidden]{display:none}
-@media(min-width:900px){.hdr #ins{right:80px}}
-#splash{position:fixed;inset:0;z-index:999;background:#000;display:grid;place-items:center;animation:spOut .4s ease .9s forwards}
-#splash img{width:112px;height:112px;border-radius:26px;animation:spIn .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes spIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
-@keyframes spOut{to{opacity:0;visibility:hidden}}
-</style>
 </head>
 <body>
-  <div id="splash" aria-hidden="true"><img src="/icon-512.png" alt=""></div>
+  <div id="splash" aria-hidden="true">
+    <img src="/icon-512.png" alt="">
+    <div class="by">Made by<b>Alliance Corporation</b></div>
+  </div>
 <header class="hdr">
     <div class="gl">
     <button class="gb" id="mb" type="button" aria-label="Open music menu">
@@ -188,8 +191,8 @@ body.dj #chart .ch-in,body.pl #chart .ch-in{padding-bottom:260px}
     </button>
   </div>
   <b>menya finder</b>
-  <button class="ib" id="ins" type="button" aria-label="Install app" title="Install app" hidden>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+  <button class="ib" id="inst" type="button" hidden aria-label="Install app">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
   </button>
   <button class="ib" id="th" type="button" aria-label="Switch light or dark theme">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
@@ -240,6 +243,25 @@ body.dj #chart .ch-in,body.pl #chart .ch-in{padding-bottom:260px}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
+(function(){
+  var s=document.getElementById("splash"),t0=Date.now();
+  function hide(){
+    var wait=Math.max(0,1800-(Date.now()-t0));
+    setTimeout(function(){
+      if(!s)return;
+      s.classList.add("out");
+      var m=document.querySelector('meta[name="theme-color"]');
+      if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()||"#000000";
+      setTimeout(function(){s.remove();},500);
+    },wait);
+  }
+  if(document.readyState==="complete")hide();else window.addEventListener("load",hide);
+  if("serviceWorker"in navigator){
+    window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});
+  }
+})();
+</script>
+<script>
 /* ---- Setup: paste your Firebase Realtime Database URL here so everyone shares the same votes.
    Example: "https://your-project-default-rtdb.firebaseio.com"
    Leave empty and votes are only saved on each person's own device. ---- */
@@ -276,7 +298,7 @@ var PH={song:"Search songs or artists",podcast:"Search podcasts",episode:"Search
 document.querySelectorAll(".chip").forEach(function(b){
   b.onclick=function(){
     mode = b.dataset.m;
-    if (location.pathname !== "/") try { history.pushState({}, "", "/") } catch (e) {}
+    urlFor(mode,true);
     document.title = "menya finder";
     document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
     $("f").hidden=(mode==="vote"||mode==="near");
@@ -357,7 +379,8 @@ function rowEl(o){
 function search(){
   var q=$("q").value.trim();
   if(!q) return;
-  if(spotify(q)) return;
+  if (spotify(q)) return;
+  urlFor(mode, false, q);
   out.innerHTML='<p class="msg">Searching…</p>';
   var m = mode==="song" ? ["music","song"] : mode==="podcast" ? ["podcast","podcast"] : mode==="episode" ? ["podcast","podcastEpisode"] : ["movie","movie"];
   var kind=mode;
@@ -456,6 +479,16 @@ var COUNTRIES = {
   za:{n:"South Africa",a:["Tyla","Focalistic","Kabza De Small","Black Coffee"]},
 
 };
+(function(){
+  var more="af:Afghanistan|al:Albania|dz:Algeria|ad:Andorra|ao:Angola|ag:Antigua and Barbuda|am:Armenia|at:Austria|az:Azerbaijan|bs:Bahamas|bh:Bahrain|bd:Bangladesh|bb:Barbados|by:Belarus|be:Belgium|bz:Belize|bj:Benin|bt:Bhutan|bo:Bolivia|ba:Bosnia and Herzegovina|bw:Botswana|bn:Brunei|bg:Bulgaria|bf:Burkina Faso|kh:Cambodia|cm:Cameroon|cv:Cape Verde|cf:Central African Republic|td:Chad|cl:Chile|cn:China|km:Comoros|cg:Congo|cr:Costa Rica|ci:Côte d'Ivoire|hr:Croatia|cu:Cuba|cy:Cyprus|cz:Czechia|dk:Denmark|dj:Djibouti|dm:Dominica|do:Dominican Republic|ec:Ecuador|sv:El Salvador|gq:Equatorial Guinea|er:Eritrea|ee:Estonia|sz:Eswatini|et:Ethiopia|fj:Fiji|fi:Finland|ga:Gabon|gm:Gambia|ge:Georgia|gr:Greece|gd:Grenada|gt:Guatemala|gn:Guinea|gw:Guinea-Bissau|gy:Guyana|ht:Haiti|hn:Honduras|hu:Hungary|is:Iceland|ir:Iran|iq:Iraq|ie:Ireland|il:Israel|jo:Jordan|kz:Kazakhstan|ki:Kiribati|xk:Kosovo|kw:Kuwait|kg:Kyrgyzstan|la:Laos|lv:Latvia|lb:Lebanon|ls:Lesotho|lr:Liberia|ly:Libya|li:Liechtenstein|lt:Lithuania|lu:Luxembourg|mg:Madagascar|mw:Malawi|my:Malaysia|mv:Maldives|ml:Mali|mt:Malta|mh:Marshall Islands|mr:Mauritania|mu:Mauritius|fm:Micronesia|md:Moldova|mc:Monaco|mn:Mongolia|me:Montenegro|ma:Morocco|mz:Mozambique|mm:Myanmar|na:Namibia|nr:Nauru|np:Nepal|nz:New Zealand|ni:Nicaragua|ne:Niger|kp:North Korea|mk:North Macedonia|no:Norway|om:Oman|pk:Pakistan|pw:Palau|ps:Palestine|pa:Panama|pg:Papua New Guinea|py:Paraguay|pe:Peru|pt:Portugal|qa:Qatar|ro:Romania|kn:Saint Kitts and Nevis|lc:Saint Lucia|vc:Saint Vincent and the Grenadines|ws:Samoa|sm:San Marino|st:São Tomé and Príncipe|sn:Senegal|rs:Serbia|sc:Seychelles|sl:Sierra Leone|sg:Singapore|sk:Slovakia|si:Slovenia|sb:Solomon Islands|so:Somalia|ss:South Sudan|lk:Sri Lanka|sd:Sudan|sr:Suriname|ch:Switzerland|sy:Syria|tw:Taiwan|tj:Tajikistan|th:Thailand|tl:Timor-Leste|tg:Togo|to:Tonga|tt:Trinidad and Tobago|tn:Tunisia|tm:Turkmenistan|tv:Tuvalu|ua:Ukraine|uy:Uruguay|uz:Uzbekistan|vu:Vanuatu|va:Vatican City|ve:Venezuela|vn:Vietnam|ye:Yemen|zm:Zambia|zw:Zimbabwe";
+  more.split("|").forEach(function(s){
+    var p=s.split(":"),k=p[0],n=p[1];
+    if(COUNTRIES[k])return;
+    COUNTRIES[k]={n:n,g:1,a:[n+" top hits",n+" music",n+" new songs",n+" popular"]};
+  });
+})();
+  
+
 var TZ={"America/New_York":"us","America/Chicago":"us","America/Denver":"us","America/Los_Angeles":"us","America/Toronto":"ca","America/Vancouver":"ca","Europe/London":"gb","Europe/Paris":"fr","Europe/Berlin":"de","Europe/Madrid":"es","Europe/Rome":"it","Europe/Amsterdam":"nl","Europe/Stockholm":"se","Europe/Warsaw":"pl","Europe/Moscow":"ru","Europe/Istanbul":"tr","Asia/Kolkata":"in","Asia/Tokyo":"jp","Asia/Seoul":"kr","Asia/Manila":"ph","Asia/Jakarta":"id","Asia/Riyadh":"sa","Asia/Dubai":"ae","Africa/Cairo":"eg","Australia/Sydney":"au","Australia/Melbourne":"au","America/Sao_Paulo":"br","America/Mexico_City":"mx","America/Bogota":"co","America/Argentina/Buenos_Aires":"ar","America/Jamaica":"jm","Africa/Bujumbura":"bi","Africa/Kigali":"rw","Africa/Nairobi":"ke","Africa/Kampala":"ug","Africa/Dar_es_Salaam":"tz","Africa/Kinshasa":"cd","Africa/Lubumbashi":"cd","Africa/Lagos":"ng","Africa/Accra":"gh","Africa/Johannesburg":"za"};
 
 function detectCountry(){
@@ -481,7 +514,7 @@ function loadNear(cc){
     $("cs").onchange=function(){ls("country",this.value);loadNear(this.value)};
     var plays=getJ("plays",{}), shown=getJ("shown",[]);
     Promise.all(info.a.map(function(a){
-      return jsonp("https://itunes.apple.com/search?media=music&entity=song&attribute=artistTerm&limit=50&term="+encodeURIComponent(a))
+      return jsonp("https://itunes.apple.com/search?media=music&entity=song"+(info.g?"":"&attribute=artistTerm")+"&limit=50&term="+encodeURIComponent(a))
         .then(function(d){
           var r=(d.results||[]).filter(function(x){return x.artistName&&x.previewUrl&&x.releaseDate})
             .sort(function(x,y){return x.releaseDate<y.releaseDate?1:-1}).slice(0,15);
@@ -630,7 +663,7 @@ GENRES.salsa = { n: "Salsa", t: "salsa" };
 GENRES.bossanova = { n: "Bossa Nova", t: "bossa nova" };
 GENRES.kids = { n: "Kids", t: "kids songs" };
 
-function setPath(p){try{history.pushState({},"",p)}catch(e){}}
+function setPath(p){try{history.pushState({},"",p)}catch(e){} CURPATH=p; ls("last",p)}
 
 function openGenre(key,push){
   var g=GENRES[key]; if(!g) return false;
@@ -863,13 +896,13 @@ function djTick(){
     } else {
       o = Math.cos(p * Math.PI / 2); n = Math.sin(p * Math.PI / 2);
     }
-    try { m.from.volume = Math.max(0, Math.min(1, o)); m.to.volume = Math.max(0, Math.min(1, n)); } catch (e) {}
+    if (!window.FXCTX) { try { m.from.volume = Math.max(0, Math.min(1, o)); m.to.volume = Math.max(0, Math.min(1, n)); } catch (e) {} }
     if (p >= 1) { m.from.pause(); m.to.volume = 1; DJ.mix = null; }
   } else if (!DJ.busy) {
     var c = DJ.d[DJ.i];
     if (c.duration && isFinite(c.duration) && !c.paused) {
       var fx = djFx();
-      if (c.duration - c.currentTime <= fx.s + 0.2) djGo(fx.s, fx.m);
+      if (c.duration - c.currentTime <= fx.s + 0.6) djGo(fx.s, fx.m);
     }
   }
 }
@@ -949,7 +982,7 @@ function djGo(sec, mode){
     return;
   }
   var t = DJ.q.shift(); DJ.seen[t.trackId] = 1;
-  if (DJ.q.length < 4 && !DJ.filling) {
+  if (DJ.q.length < 10 && !DJ.filling) {
     DJ.filling = true;
     djFill().then(function(){DJ.filling=false}, function(){DJ.filling=false});
   }
@@ -1158,6 +1191,131 @@ function award(t,pts){
 }
 
 function curDeck(){ return (window.DJ&&DJ.on)?DJ.d[DJ.i]:au; }
+
+/* pause / resume button in the Auto DJ bar */
+(function(){
+  var PA='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+  var PL='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+  var b=document.createElement("button");
+  b.className="ib"; b.id="djp"; b.type="button";
+  b.setAttribute("aria-label","Pause"); b.innerHTML=PA;
+  $("djk").parentNode.insertBefore(b,$("djk"));
+  function sync(){
+    var d=curDeck(), p=!d||d.paused;
+    b.innerHTML=p?PL:PA;
+    b.setAttribute("aria-label",p?"Play":"Pause");
+  }
+  b.onclick=function(){
+    var d=curDeck();
+    if(d.paused){
+      var r=d.play(); if(r&&r.catch) r.catch(function(){});
+    } else {
+      DJ.d.forEach(function(x){x.pause()});
+    }
+    sync();
+  };
+  DJ.d.forEach(function(d){
+    ["play","playing","pause","ended"].forEach(function(ev){d.addEventListener(ev,sync)});
+  });
+})();
+/* ========== BACKGROUND PLAYBACK + FADE IN/OUT (Web Audio) ========== */
+var USE_FX = false;   /* set to false if songs go silent (CORS) */
+var FXCTX = null, FXG = [null, null];
+
+function fxInit(){
+  if (!USE_FX || FXCTX) return;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    var c = new AC();
+    DJ.d.forEach(function(d, i){
+      d.crossOrigin = "anonymous";
+      var s = c.createMediaElementSource(d), g = c.createGain();
+      s.connect(g); g.connect(c.destination); FXG[i] = g;
+    });
+    FXCTX = c;
+  } catch(e){ FXCTX = null; }
+  if (FXCTX && FXCTX.state !== "running") FXCTX.resume().catch(function(){});
+}
+
+function fxRamp(m){
+  var gf = FXG[DJ.d.indexOf(m.from)], gt = FXG[DJ.d.indexOf(m.to)];
+  var n = 128, o = new Float32Array(n), w = new Float32Array(n), t = FXCTX.currentTime;
+  for (var i = 0; i < n; i++) {
+    var p = i / (n - 1);
+    if (m.mode === "scratch") { o[i] = ((Math.floor(p * m.sec * 1000 / 110) % 2) ? 0.08 : 1) * (1 - p * 0.6); w[i] = Math.min(1, p * 3); }
+    else if (m.mode === "cut") { o[i] = 1 - p; w[i] = Math.min(1, p * 2); }
+    else { o[i] = Math.cos(p * Math.PI / 2); w[i] = Math.sin(p * Math.PI / 2); }
+  }
+  gf.gain.cancelScheduledValues(0); gt.gain.cancelScheduledValues(0);
+  gf.gain.setValueCurveAtTime(o, t, m.sec);
+  gt.gain.setValueCurveAtTime(w, t, m.sec);
+}
+
+var _djGo = djGo;
+djGo = function(sec, mode){
+  var i0 = DJ.i;
+  _djGo(sec, mode);
+  if (DJ.i === i0) return;
+  if (!FXCTX) {
+    if (DJ.first && !DJ.mix && !document.hidden) {
+      var el = DJ.d[DJ.i], t0 = Date.now();
+      el.volume = 0;
+      (function up(){
+        var p = Math.min(1, (Date.now() - t0) / 2500);
+        try { el.volume = p; } catch(e){}
+        if (p < 1 && DJ.on && !document.hidden) setTimeout(up, 100);
+        else try { el.volume = 1; } catch(e){}
+      })();
+    }
+    DJ.first = false;
+    return;
+  }
+  var nxt = DJ.d[DJ.i], g = FXG[DJ.i], t = FXCTX.currentTime;
+  DJ.d.forEach(function(d){ d.volume = 1; });
+  g.gain.cancelScheduledValues(0);
+  if (DJ.mix && DJ.mix.to === nxt) fxRamp(DJ.mix);          /* crossfade */
+  else if (DJ.first) {                                       /* fade-in on first song */
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 2.5);
+  } else g.gain.value = 1;
+  DJ.first = false;
+  if (FXCTX.state !== "running") FXCTX.resume().catch(function(){});
+};
+
+var _djStart = djStart;
+djStart = function(){ fxInit(); DJ.first = true; DJ.userPaused = false; _djStart(); };
+$("djgo").onclick = djStart;     /* song taps call djStart() by name, so they are covered too */
+
+(function(){
+  var ms = navigator.mediaSession;
+  function setState(){
+    try { var d = curDeck(); ms.playbackState = (DJ.on && d && !d.paused) ? "playing" : "paused"; } catch(e){}
+  }
+  function wake(){ if (FXCTX && FXCTX.state !== "running") FXCTX.resume().catch(function(){}); }
+  function resume(){
+    wake();
+    if (!DJ.on || DJ.userPaused || DJ.busy) return;
+    var d = curDeck();
+    if (d && d.src && d.src.indexOf("data:") !== 0 && d.paused && !d.ended) {
+      var r = d.play(); if (r && r.catch) r.catch(function(){});
+    }
+  }
+  /* lock screen / notification / headset buttons */
+  try {
+    ms.setActionHandler("play", function(){ DJ.userPaused = false; resume(); setState(); });
+    ms.setActionHandler("pause", function(){ DJ.userPaused = true; DJ.d.forEach(function(x){ x.pause(); }); setState(); });
+    ms.setActionHandler("nexttrack", function(){ DJ.userPaused = false; djNext(); });
+    ms.setActionHandler("stop", djStop);
+  } catch(e){}
+  /* media events keep firing with the screen off; timers may not */
+  DJ.d.forEach(function(d){
+    d.addEventListener("timeupdate", function(){ if (DJ.on) djTick(); });
+    ["play","playing","pause","ended"].forEach(function(ev){ d.addEventListener(ev, setState); });
+  });
+  document.addEventListener("visibilitychange", resume);
+  setInterval(resume, 4000);              /* restart audio if the OS paused it */
+  $("djp").addEventListener("click", function(){ DJ.userPaused = curDeck().paused; });
+})();
 function likedKey(t){ return "liked:"+weekKey()+":"+t.trackId; }
 
 /* watch what is playing and hand out listening points */
@@ -1166,28 +1324,14 @@ setInterval(function(){
   var t=TRK[d.src]; if(!t) return;
   if(CUR.u!==d.src){
     CUR={u:d.src,a:0,b:0};
-    $("djh").classList.toggle("on",!!ls(likedKey(t)));
+
   }
   if(d.paused) return;
   if(!CUR.a&&d.currentTime>=10){CUR.a=1; award(t,1);}
   if(!CUR.b&&d.currentTime>=20){CUR.b=1; award(t,2);}
 },1500);
 
-/* heart button in the Auto DJ bar: +5 points, once a week per song */
-(function(){
-  var b=document.createElement("button");
-  b.className="ib"; b.id="djh"; b.type="button";
-  b.setAttribute("aria-label","Like this song (+5 points)");
-  b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.5-9.5 9-9.5 9z"/></svg>';
-  $("djk").parentNode.insertBefore(b,$("djk"));
-  b.onclick=function(){
-    var d=curDeck(), t=d&&TRK[d.src];
-    if(!t) return;
-    if(ls(likedKey(t))){toast("You already liked this song this week.");return}
-    ls(likedKey(t),"1"); b.classList.add("on");
-    award(t,5); toast("+5 points for "+t.trackName);
-  };
-})();
+
 
 /* the chart screen (replaces the old vote screen) */
 var CH={scope:"local",type:"artist"};
@@ -1200,7 +1344,7 @@ function renderVote(){
       '<p>Week '+esc(wk)+'. '+(DB_URL?'Shared with everyone.':'Saved on this device until a database is connected.')+'</p>'+
       '<div class="chb" id="chs"></div><div class="chb" id="cht"></div>'+
       '<div class="rows" id="chl"></div>'+
-      '<p style="margin-top:20px;font-size:14px;line-height:20px">How points work: 1 point when you listen to a song for 10 seconds, 2 more when you listen to most of it, and 5 when you tap the heart (once a week per song). An artist gets the points of all their songs.</p>';
+      '<p style="margin-top:20px;font-size:14px;line-height:20px">How points work: 1 point when you listen to a song for 10 seconds, and 2 more when you listen to most of it. An artist gets the points of all their songs.</p>';
     var mk=function(id,opts,key){
       opts.forEach(function(o){
         var b=document.createElement("button");
@@ -1350,7 +1494,7 @@ function chOpen(){
       '<div class="ch-t"><b>Weekly chart</b><span>Week '+esc(wn)+(DB_URL?'':' · this device')+'</span></div>'+
       '<button class="ib" id="chi" type="button" aria-label="How points work"><b style="font:600 17px/1 var(--font)">i</b></button></div>'+
       '<div class="seg" role="group" aria-label="Region"><button type="button" data-s="local">Local · '+esc(COUNTRIES[c].n)+'</button><button type="button" data-s="world">International</button></div></div>'+
-      '<div class="ch-info" id="chinfo" hidden>1 point for 10 seconds of listening, 2 more for listening to most of a song, and 5 for tapping the heart (once a week per song). Artists collect the points of all their songs. The chart restarts every week.</div>'+
+      '<div class="ch-info" id="chinfo" hidden>1 point for 10 seconds of listening and 2 more for listening to most of a song. Artists collect the points of all their songs. The chart restarts every week.</div>'+
       '<div id="chbody"></div></div>';
     chEl.classList.add("on"); document.body.style.overflow="hidden"; chEl.scrollTop=0;
     $("chb").onclick=function(){chClose(false)};
@@ -1370,7 +1514,7 @@ var chPushed=false, chAfter=false, PREVM="near";
 /* remember which screen you were on before opening the chart */
 document.querySelector(".nav").addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest(".chip");
-  if(b&&b.dataset.m==="vote"&&mode!=="vote") PREVM=mode;
+  if(b&&b.dataset.m==="vote"&&mode!=="vote"){ PREVM=mode; PREVURL=(CURPATH&&CURPATH!=="/chart")?CURPATH:"/nearme"; }
 },true);
 
 /* opening the chart adds one history step */
@@ -1397,17 +1541,62 @@ function chClose(dj){
   else { chHide(); if(dj) djStart(); }
 }
 
-function route(){
-  var q=new URLSearchParams(location.search).get("p");
-  if(q){try{history.replaceState({},"",q)}catch(e){}}
-  var k=(q||location.pathname).replace(/\/+$/,"").split("/").pop().toLowerCase();
-  if(GENRES[k]){openGenre(k,false);return}
-  mode="near";
-  document.title="menya finder";
-  document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.m==="near")});
-  $("f").hidden=true;
-  loadNear();
+/* ---------------- A link for every screen + remember where you left off ---------------- */
+var PATHS={near:"nearme",song:"songs",podcast:"podcasts",episode:"episodes",vote:"chart"};
+var REV={nearme:"near",songs:"song",podcasts:"podcast",episodes:"episode",chart:"vote"};
+var CURPATH="", ROUTING=false, FIRST=true, PREVURL="/nearme";
+
+function urlFor(m,push,q){
+  var p="/"+(PATHS[m]||"nearme");
+  if(q) p+="?q="+encodeURIComponent(q);
+  CURPATH=p;
+  if(m!=="vote") ls("last",p);
+  if(location.pathname+location.search===p) return;
+  try{
+    if(push&&!ROUTING&&m!=="vote") history.pushState({},"",p);
+    else history.replaceState({},"",p);
+  }catch(e){}
 }
+
+/* closing the chart puts the old link back */
+var _chHide=chHide;
+chHide=function(){
+  _chHide();
+  try{history.replaceState({},"",PREVURL||"/nearme")}catch(e){}
+  CURPATH=PREVURL||"/nearme";
+};
+
+function route(){
+  var p=new URLSearchParams(location.search).get("p");
+  if(p){try{history.replaceState({},"",p)}catch(e){}}
+  var U=new URL(p||(location.pathname+location.search),"http://x");
+  var k=U.pathname.replace(/\/+$/,"").split("/").pop().toLowerCase();
+  if(FIRST&&!GENRES[k]&&!REV[k]&&ls("last")){      /* opened with no link: go back to where you left off */
+    U=new URL(ls("last"),"http://x");
+    k=U.pathname.replace(/\/+$/,"").split("/").pop().toLowerCase();
+    try{history.replaceState({},"",U.pathname+U.search)}catch(e){}
+  }
+  FIRST=false;
+  if(GENRES[k]){CURPATH="/"+k;openGenre(k,false);return}
+  $("q").value=U.searchParams.get("q")||"";
+  ROUTING=true;
+  document.querySelector('.chip[data-m="'+(REV[k]||"near")+'"]').click();
+  ROUTING=false;
+}
+
+/* Share button next to Search */
+(function(){
+  var b=document.createElement("button");
+  b.type="button"; b.className="btn"; b.textContent="Share";
+  b.style.background="var(--tint)"; b.style.color="var(--ink)";
+  $("f").appendChild(b);
+  b.onclick=function(){
+    var u=(location.origin&&location.origin!=="null"?location.origin:"")+(CURPATH||"/");
+    if(navigator.share){navigator.share({title:"menya finder",url:u}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast("Link copied")},function(){toast(u)})}
+    else toast(u);
+  };
+})();
 window.onpopstate=function(){
   if(typeof chEl!=="undefined"&&chEl.classList.contains("on")){
     chHide();
@@ -1441,34 +1630,227 @@ route();
     if(c&&c.dataset.m!=="vote") chHide();
   },true);
 })();
-/* ---- Install app, theme-color sync, offline ---- */
+</script>
+<script>
 (function(){
-  var root=document.documentElement, ins=$("ins"), dp=null;
-  var standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  function say(m){ if(typeof toast==="function") toast(m); }
-
-  if(!standalone) ins.hidden=false;
-  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;ins.hidden=false});
-  window.addEventListener("appinstalled",function(){dp=null;ins.hidden=true;say("Installed")});
-  ins.onclick=function(){
-    if(dp){ dp.prompt(); dp.userChoice.then(function(){dp=null}); return; }
-    say(ios?"Tap Share, then Add to Home Screen":"Open the browser menu, then tap Install app");
-  };
-
-  /* status bar / bottom bar colour follows light, dark and the manual theme button */
-  var metas=document.querySelectorAll('meta[name="theme-color"]'), mq=matchMedia("(prefers-color-scheme:dark)");
-  function sync(){
-    var t=root.getAttribute("data-theme"), dark=t?t==="dark":mq.matches;
-    metas.forEach(function(m){m.setAttribute("content",dark?"#000000":"#ffffff")});
-  }
-  sync();
-  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:["data-theme"]});
-  if(mq.addEventListener) mq.addEventListener("change",sync);
-
-  if("serviceWorker" in navigator) window.addEventListener("load",function(){
-    navigator.serviceWorker.register("/sw.js").catch(function(){});
+  var b=document.getElementById("inst"),dp=null;
+  var standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  function say(m){if(typeof toast==="function")toast(m);else alert(m);}
+  if(!b||standalone)return;
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();dp=e;b.hidden=false;
   });
+  if(ios)b.hidden=false;
+  b.addEventListener("click",function(){
+    if(dp){
+      dp.prompt();
+      dp.userChoice.then(function(){dp=null;b.hidden=true;});
+    }else if(ios){
+      say("Tap Share, then Add to Home Screen");
+    }else{
+      say("Use the browser menu, then Install app");
+    }
+  });
+  window.addEventListener("appinstalled",function(){b.hidden=true;say("App installed");});
+})();
+</script>
+<style>
+#coach{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.8);opacity:0;transition:opacity .3s}
+#coach.on{opacity:1}
+#coach svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#coach p{position:absolute;left:24px;right:24px;top:46%;margin:0;text-align:center;color:#fff;font:500 22px/1.5 var(--font)}
+#coach small{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 32px);text-align:center;color:#bbb;font:500 14px var(--font)}
+body.coach #inst{z-index:100001;background:#fff;color:#000}
+</style>
+<script>
+(function(){
+  var KEY="mf_coach",b=document.getElementById("inst"),armed=false,shown=false;
+  var standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(!b||standalone)return;
+  function st(){try{return JSON.parse(localStorage.getItem(KEY))||{n:0,t:0}}catch(e){return{n:0,t:0}}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  function close(){
+    var c=document.getElementById("coach");if(!c)return;
+    c.classList.remove("on");document.body.classList.remove("coach");
+    setTimeout(function(){c.remove()},300);
+  }
+  function show(){
+    if(shown||b.hidden||document.getElementById("coach"))return;
+    var r=b.getBoundingClientRect(),w=innerWidth,h=innerHeight;
+    if(r.bottom<0||r.top>h)return;
+    var s=st();s.n++;s.t=Date.now();save(s);shown=true;
+    var x1=w/2,y1=h*.46-14,x2=r.left+r.width/2,y2=r.bottom+10,d=y1-y2;
+    var path="M"+x1+","+y1+" C"+(x1-50)+","+(y1-d*.45)+" "+(x2+40)+","+(y2+d*.35)+" "+x2+","+y2;
+    var head="M"+(x2-15)+","+(y2+18)+" L"+x2+","+y2+" L"+(x2+15)+","+(y2+18);
+    var c=document.createElement("div");c.id="coach";
+    c.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/><path d="'+head+'"/></svg>'+
+      '<p>Tap here to install menya finder as an app on your phone and use it every day.</p><small>Tap anywhere to close</small>';
+    c.addEventListener("click",close);
+    document.body.appendChild(c);document.body.classList.add("coach");
+    requestAnimationFrame(function(){c.classList.add("on")});
+    setTimeout(close,12000);
+  }
+  document.addEventListener("timeupdate", function(e) {
+    if (shown || armed) return;
+    var m = e.target;
+    if (!m || m.paused || m.currentTime < 10) return; /* 10 seconds of real playback */
+    var s = st();
+    if (s.n >= 3 || Date.now() - s.t < 3 * 24 * 3600 * 1000) return; /* max 3 reminders, 3 days apart */
+    armed = true;
+    show();
+    if (!shown) armed = false; /* retry if the button wasn't on screen */
+  }, true);
+  b.addEventListener("click",close);
+  window.addEventListener("appinstalled",close);
+})();
+</script>
+<style>
+
+#pk .gr{flex:none;width:40px;height:4px;border-radius:2px;background:var(--tint2);margin:10px auto 0}
+#pk .hd{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px 20px}
+#pk .hd b{font:600 18px/24px var(--font)}
+#pk .sb{flex:none;padding:0 16px 8px}
+#pk .ls{max-height:45dvh;overflow-y:auto;overscroll-behavior:contain;padding:0 8px 12px}
+#pk .gh{font:600 13px/18px var(--font);color:var(--mute);padding:14px 12px 4px;text-transform:uppercase;letter-spacing:.04em}
+#pk .ro{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:none;text-align:left;font:400 17px/24px var(--font);color:var(--ink);padding:14px 12px;border-radius:12px;min-height:52px}
+#pk .ro:active,#pk .ro:hover{background:var(--tint)}
+#pk .ro[hidden]{display:none}
+#pk .ro.sel{font-weight:600;background:var(--tint)}
+#pk .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--mute);box-sizing:border-box}
+#pk .ro.sel .rd{border-color:var(--ink);background:var(--ink);box-shadow:inset 0 0 0 4px var(--bg)}
+#pk .em{color:var(--mute);padding:24px 12px;text-align:center}
+/* floating popover - simple menu style */
+.near{position:relative}
+#pk{position:absolute;inset:auto;top:calc(100% + 6px);left:0;right:0;z-index:100;display:block;margin:0;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .15s}
+#pk.on{opacity:1;transform:none;pointer-events:auto}
+#pk .sh{display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);border:1px solid var(--divider);border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:8px}
+#pk .gr,#pk .hd{display:none}
+#pk .sb{padding:4px 4px 8px}
+#pk .ls{max-height:44dvh;padding:0}
+#pk .ro{min-height:56px;padding:0 16px;font-size:18px;border-radius:16px}
+#pk .ro.sel{background:none;font-weight:600}
+#pk .rd{width:9px;height:17px;border:0;border-radius:0;background:none;box-shadow:none;margin-right:6px}
+#pk .ro.sel .rd{background:none;box-shadow:none;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+/* picker inside bottom DJ bar: open upward */
+#dj #pk{top:auto;bottom:calc(100% + 10px);left:16px;right:16px;transform:translateY(6px)}
+#dj #pk.on{transform:none}
+#dj #pk .ls{max-height:40dvh}
+/* compact picker */
+#pk .sh{padding:6px;border-radius:20px}
+#pk .sb{padding:2px 2px 6px}
+#pk .sb input{min-height:40px;font-size:15px;padding-top:6px;padding-bottom:6px}
+#pk .ls,#dj #pk .ls{max-height:min(300px,40dvh);padding:0}
+#pk .ro{min-height:44px;padding:0 14px;font-size:16px;line-height:22px;border-radius:12px}
+#pk .gh{padding:10px 14px 2px;font-size:12px}
+#pk .ro.sel .rd{width:8px;height:15px;border-width:0 2.5px 2.5px 0}
+#dj #pk{left:12px;right:12px}
+/* fit width */
+#pk .ro span{white-space:nowrap}
+#pk .sb input{min-width:200px}
+#pk .ro{gap:20px}
+</style>
+<script>
+(function(){
+  var TITLES={cs:"Country",djg:"Genre",djd:"Session length"};
+  var pk=null,cur=null,keep="",touch=null;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function close(){
+    if(!pk)return;
+    var p=pk,s=cur;pk=null;cur=null;
+    p.classList.remove("on");
+    document.documentElement.style.overflow=keep;
+    setTimeout(function(){p.remove()},300);
+    document.removeEventListener("keydown", onKey, true);
+    document.removeEventListener("click", outside, true);
+    try{s.focus({preventScroll:true})}catch(e){}
+  }
+  function onKey(e){if(e.key==="Escape"){e.preventDefault();close();}}
+  function outside(e){if(pk&&!pk.contains(e.target)&&!(cur&&cur.contains(e.target)))close();}
+  function open(sel) {
+    if (pk) { close(); return; }
+    cur=sel;
+    var rows="",lastG=null,n=sel.options.length;
+    for(var i=0;i<n;i++){
+      var o=sel.options[i];
+      if(o.hidden)continue;
+      var g=o.parentNode.tagName==="OPTGROUP"?o.parentNode.label:null;
+      if(g&&g!==lastG)rows+='<div class="gh">'+esc(g)+'</div>';
+      lastG=g;
+      rows+='<button type="button" class="ro'+(o.selected?' sel':'')+'" role="option" data-i="'+i+'" data-t="'+esc(o.text.toLowerCase())+'"'+(o.disabled?' disabled':'')+'><span>'+esc(o.text)+'</span><i class="rd"></i></button>';
+    }
+    var title=sel.getAttribute("aria-label")||TITLES[sel.id]||"Choose";
+    pk=document.createElement("div");pk.id="pk";
+    pk.innerHTML='<div class="sh" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="gr"></div>'+
+      '<div class="hd"><b>'+esc(title)+'</b><button type="button" class="ib" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+      (n>10?'<div class="sb"><input type="search" placeholder="Search" aria-label="Search" autocomplete="off"></div>':'')+
+      '<div class="ls" role="listbox">'+rows+'<div class="em" hidden>Nothing found</div></div></div>';
+    var an = cur.closest(".near") || cur.closest("#dj") || cur.parentNode;
+if (getComputedStyle(an).position === "static") an.style.position = "relative";
+an.appendChild(pk);
+var r=cur.getBoundingClientRect(),a=an.getBoundingClientRect();
+pk.style.cssText="right:auto;width:max-content;min-width:"+r.width+"px;max-width:calc(100vw - 24px)";
+var l=r.left-a.left,w=pk.offsetWidth,vw=document.documentElement.clientWidth;
+if(r.left+w>vw-12)l=vw-12-w-a.left;
+if(a.left+l<12)l=12-a.left;
+pk.style.left=l+"px";
+
+    var ls=pk.querySelector(".ls"),em=pk.querySelector(".em");
+    pk.addEventListener("click",function(e){
+      if(e.target===pk||e.target.closest(".ib")){close();return;}
+      var r=e.target.closest(".ro");
+      if(!r||r.disabled)return;
+      var idx=+r.getAttribute("data-i"),s=cur,changed=s.selectedIndex!==idx;
+      close();
+      if(changed){
+        s.selectedIndex=idx;
+        s.dispatchEvent(new Event("input",{bubbles:true}));
+        s.dispatchEvent(new Event("change",{bubbles:true}));
+      }
+    });
+    var si=pk.querySelector("input");
+    if(si)si.addEventListener("input",function(){
+      var q=si.value.trim().toLowerCase(),any=false;
+      Array.prototype.forEach.call(ls.querySelectorAll(".ro"),function(r){
+        var ok=!q||r.getAttribute("data-t").indexOf(q)>-1;
+        r.hidden=!ok;if(ok)any=true;
+      });
+      Array.prototype.forEach.call(ls.querySelectorAll(".gh"),function(h){h.hidden=!!q;});
+      em.hidden=any;
+    });
+    document.addEventListener("keydown", onKey, true);
+    setTimeout(function() { document.addEventListener("click", outside, true) }, 0);
+    requestAnimationFrame(function() {
+          pk.classList.add("on");
+          pk.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      pk.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      var s=ls.querySelector(".sel");
+      if(s)ls.scrollTop=s.offsetTop-ls.clientHeight/2+s.offsetHeight/2;
+    });
+  }
+  function selOf(e){
+    var t=e.target;
+    return(t&&t.tagName==="SELECT"&&!t.multiple&&!t.disabled)?t:null;
+  }
+  /* stop the Android / browser picker, open ours instead */
+  document.addEventListener("mousedown",function(e){if(selOf(e))e.preventDefault();},true);
+  document.addEventListener("click",function(e){var s=selOf(e);if(s){e.preventDefault();open(s);}},true);
+  document.addEventListener("touchstart",function(e){
+    var s=selOf(e),t=e.touches[0];
+    touch=s&&t?{x:t.clientX,y:t.clientY}:null;
+  },{capture:true,passive:true});
+  document.addEventListener("touchend",function(e){
+    var s=selOf(e),t=e.changedTouches[0];
+    if(!s||!touch||!t)return;
+    var moved=Math.abs(t.clientX-touch.x)>10||Math.abs(t.clientY-touch.y)>10;
+    touch=null;
+    if(moved||!e.cancelable)return;
+    e.preventDefault();open(s);
+  },{capture:true,passive:false});
+  document.addEventListener("keydown",function(e){
+    var s=selOf(e);
+    if(s&&(e.key==="Enter"||e.key===" "||e.key==="ArrowDown"||e.key==="ArrowUp")){e.preventDefault();open(s);}
+  },true);
 })();
 </script>
 </body>
