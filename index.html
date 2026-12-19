@@ -1238,7 +1238,7 @@ var EXTRA_A={
   gh:["King Promise","Kuami Eugene","Gyakie","Kidi"],
   cd:["Gaz Mawete"]
 };
-function getPicks(){return getJ("picks",[])}
+function getPicks(){var p=getJ("picks",[]); if(p.length) return p; return ls("picks_skip")?getJ("apicks",[]):[]}
 function artistsOf(keys){
   var o=[],s={};
   keys.forEach(function(k){
@@ -1429,7 +1429,9 @@ function normA(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
 /* 3 to 5 random songs from each of up to 8 picked artists */
 function feedSongs(picks){
   var fs=getJ("fshown",[]), fseen={}; fs.forEach(function(id){fseen[id]=1});
-  var chosen=shuffle(picks.slice()).slice(0,8);
+  var fa=getJ("fart",{});
+var chosen=shuffle(picks.slice()).sort(function(a,b){return (fa[a]||0)-(fa[b]||0)}).slice(0,16);
+chosen.forEach(function(a){fa[a]=Date.now()}); ls("fart",JSON.stringify(fa));
   return Promise.all(chosen.map(function(a){
     return jsonp("https://itunes.apple.com/search?media=music&entity=song&attribute=artistTerm&limit=60&term="+encodeURIComponent(a))
       .then(function(d){
@@ -1441,31 +1443,143 @@ function feedSongs(picks){
           var k=normA(String(x.trackName).replace(/\(.*?\)|\[.*?\]/g,""));
           if(seenT[k]) return false; seenT[k]=1; return true;
         });
-        var n=3+Math.floor(Math.random()*3);
-        var unseen=shuffle(l.filter(function(x){return !fseen[x.trackId]}));
+        var n=2+Math.floor(Math.random()*3);
+        var unseen=shuffle(l.filter(function(x){return !fseen[x.trackId]}).sort(function(a,b){return new Date(b.releaseDate)-new Date(a.releaseDate)}).slice(0,10));
         var seen=shuffle(l.filter(function(x){return fseen[x.trackId]}));
         return unseen.concat(seen).slice(0,n);
       }).catch(function(){return []});
   })).then(function(r){
     var items=[]; r.forEach(function(l){items=items.concat(l)});
-    ls("fshown",JSON.stringify(fs.concat(items.map(function(x){return x.trackId})).slice(-300)));
-    return shuffle(items);
+    ls("fshown",JSON.stringify(fs.concat(items.map(function(x){return x.trackId})).slice(-800)));
+return shuffle(items);
   });
 }
 
+/* ---- auto picks: country 40%, neighbours 25%, continent 20%, world 15% + genre ---- */
+function autoPicks(c,genre,max){
+  max=max||150;
+  var cont=CONT_OF[c]||"af";
+  var near=NEIGH[c]||Object.keys(CONT_OF).filter(function(k){return CONT_OF[k]===cont&&k!==c}).slice(0,5);
+  var contK=Object.keys(CONT_OF).filter(function(k){return CONT_OF[k]===cont&&k!==c&&near.indexOf(k)<0});
+  var worldK=["ww","us","gb","kr","es","br","co","fr","jm","au","ng","za","in","mx","de"].filter(function(k){return k!==c});
+  var groups=[[[c],.40],[near,.25],[contK,.20],[worldK,.15]];
+  function fromCharts(keys){
+    return Promise.all(keys.slice(0,6).map(function(k){
+      return popularArtists(k).then(function(l){return l.map(function(x){return x.artistName})}).catch(function(){return []});
+    })).then(function(r){var o=[];r.forEach(function(l){o=o.concat(l)});return o});
+  }
+  function fromGenre(){
+    if(!genre) return Promise.resolve([]);
+    var g=GENRES[genre]?GENRES[genre].t:genre, cn=(COUNTRIES[c]&&c!=="ww")?COUNTRIES[c].n+" ":"";
+    return Promise.all([cn+g,g+" new",g].map(function(t){
+      return jsonp("https://itunes.apple.com/search?media=music&entity=song&limit=50&term="+encodeURIComponent(t))
+        .then(function(d){return (d.results||[]).map(function(x){return x.artistName})}).catch(function(){return []});
+    })).then(function(r){var o=[];r.forEach(function(l){o=o.concat(l)});return o});
+  }
+  return Promise.all(groups.map(function(g){
+    return fromCharts(g[0]).then(function(ch){return shuffle(artistsOf(g[0]).concat(ch))});
+  })).then(function(lists){
+    return fromGenre().then(function(gen){
+      var out=[],seen={};
+      function add(a){
+        if(!a||a.length>40) return false;
+        var k=normA(a); if(!k||seen[k]) return false;
+        seen[k]=1; out.push(a); return true;
+      }
+      shuffle(gen).slice(0,genre?Math.round(max*.4):0).forEach(add);
+      lists.forEach(function(l,i){
+        var quota=Math.round(max*groups[i][1]),n=0;
+        for(var j=0;j<l.length&&n<quota;j++) if(add(l[j])) n++;
+      });
+      lists.forEach(function(l){for(var j=0;j<l.length&&out.length<max;j++) add(l[j])});
+      return shuffle(out).slice(0,max);
+    });
+  });
+}
+/* ---- shared link: pack / unpack up to 500 artists ---- */
+function packFeed(names){
+  var txt=names.join("~");
+  if(typeof CompressionStream==="undefined") return Promise.resolve("p."+encodeURIComponent(txt));
+  var cs=new Blob([txt]).stream().pipeThrough(new CompressionStream("deflate"));
+  return new Response(cs).arrayBuffer().then(function(b){
+    var s="",u=new Uint8Array(b);
+    for(var i=0;i<u.length;i++) s+=String.fromCharCode(u[i]);
+    return "z."+btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  });
+}
+function unpackFeed(s){
+  try{
+    if(s.indexOf("p.")===0) return Promise.resolve(decodeURIComponent(s.slice(2)).split("~"));
+    if(s.indexOf("z.")!==0||typeof DecompressionStream==="undefined") return Promise.resolve([]);
+    var b=atob(s.slice(2).replace(/-/g,"+").replace(/_/g,"/")),u=new Uint8Array(b.length);
+    for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i);
+    var ds=new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate"));
+    return new Response(ds).text().then(function(t){return t.split("~")}).catch(function(){return []});
+  }catch(e){return Promise.resolve([])}
+}
+/* ---- near me: load another batch when you reach the bottom ---- */
+function nearMore(nr,pk,c){
+  var g=nr.querySelector(".grid"); if(!g||!window.IntersectionObserver) return;
+  var s=document.createElement("div"); s.style.cssText="min-height:48px;text-align:center"; nr.appendChild(s);
+  var busy=false, dry=0;
+  var io=new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting||busy) return;
+    if(!document.body.contains(nr)||mode!=="near"){io.disconnect();return}
+    busy=true; s.innerHTML='<p class="msg">Loading more…</p>';
+    var job=pk.length>=3
+      ? feedMixed(pk,c,10)
+      : mixSongs(c,24);
+    job.then(function(items){
+      if(!document.body.contains(nr)||mode!=="near"){io.disconnect();return}
+      var have={}; QUEUE.forEach(function(x){have[x.trackId]=1});
+      items=items.filter(function(x){
+        if(!x.previewUrl||have[x.trackId]) return false;
+        have[x.trackId]=1; return true;
+      });
+      if(items.length){
+        dry=0;
+        var old=QUEUE, tmp=document.createElement("div");
+        render(items,"song",tmp);
+        QUEUE=old.concat(QUEUE);
+        var tg=tmp.firstChild; while(tg&&tg.firstChild) g.appendChild(tg.firstChild);
+      }else if(++dry>=3){io.disconnect();s.innerHTML='<p class="msg">That is all for now.</p>';return}
+      s.innerHTML=""; busy=false; io.unobserve(s); io.observe(s);
+    }).catch(function(){
+      s.innerHTML=""; busy=false;
+      if(++dry>=3){io.disconnect();return}
+      io.unobserve(s); setTimeout(function(){io.observe(s)},1500);
+    });
+  },{rootMargin:"800px"});
+  io.observe(s);
+}
+/* picked artists + other artists in the same style */
+function feedMixed(pk,c,otherN){
+  var pn={}; pk.forEach(function(a){pn[normA(a)]=1});
+  return feedSongs(pk).then(function(mine){
+    var cnt={},top="";
+    mine.forEach(function(x){var g=x.primaryGenreName;if(g){cnt[g]=(cnt[g]||0)+1;if(!top||cnt[g]>cnt[top])top=g}});
+    return mixSongs(c,otherN||12,top).catch(function(){return []}).then(function(o){
+      o=o.filter(function(x){return !pn[normA(x.artistName)]});
+      return shuffle(mine.concat(o));
+    });
+  });
+}
 function loadNear(cc){
   out.innerHTML='<p class="msg">Finding your country…</p>';
   (cc?Promise.resolve(cc):detectCountry()).then(function(c){
     if(mode!=="near") return;
     var opts=Object.keys(COUNTRIES).map(function(k){return '<option value="'+k+'"'+(k===c?" selected":"")+'>'+COUNTRIES[k].n+'</option>'}).join("");
     out.innerHTML='<div class="near"><label for="cs">Showing music from</label><select id="cs">'+opts+'</select></div><div id="nr"><p class="msg">Loading…</p></div>';
-    $("cs").onchange=function(){ls("country",this.value);loadNear(this.value)};
+    $("cs").onchange=function(){ls("country",this.value);ls("apicks","[]");window.APT=0;loadNear(this.value)};
     var pk=getPicks();
     if(!pk.length&&!ls("picks_skip")){openPicker(c);$("nr").innerHTML="";return}
-    return (pk.length?feedSongs(pk).then(function(it){return it.length>=6?it:mixSongs(c,24)}):mixSongs(c,24)).then(function(items){
-      var nr=$("nr"); if(!nr||mode!=="near") return;
+if(!pk.length&&ls("picks_skip")&&!window.APT){window.APT=1;$("nr").innerHTML='<p class="msg">Building your feed…</p>';autoPicks(c,ls("djg")||"",150).then(function(a){if(a.length>2)ls("apicks",JSON.stringify(a));loadNear(c)});return}
+window.SHARE_TAIL="";if(pk.length) packFeed(pk.slice(0,500)).then(function(s){window.SHARE_TAIL="#f="+s});
+    return (pk.length?feedMixed(pk,c,12).then(function(it){return it.length>=6?it:mixSongs(c,24)}):mixSongs(c,24)).then(function(items){
+      var nr=$("nr"); if(!nr||mode!=="near") return; setTimeout(function(){nearMore(nr,pk,c)},0);
       render(items,"song",nr);
       var pl=getJ("plays",{}), f=Object.keys(pl).sort(function(a,b){return pl[b]-pl[a]}).slice(0,2);
+if(!pk.length){var sk=document.createElement("p");sk.className="msg";sk.innerHTML='Want songs from artists you love? <button class="chip" id="pkgo" type="button">Pick your artists</button>';nr.insertBefore(sk,nr.firstChild);$("pkgo").onclick=function(){openPicker(c)}}
       if(pk.length){var n=document.createElement("p");n.className="msg";n.innerHTML="Your feed: "+esc(pk.slice(0,3).join(", "))+(pk.length>3?" +"+(pk.length-3):"")+' &nbsp;<button class="chip" id="chg" type="button">Change artists</button>';nr.insertBefore(n,nr.firstChild);$("chg").onclick=function(){openPicker(c)}}
     }).catch(function(){var nr=$("nr");if(nr)nr.innerHTML='<p class="msg">Could not load songs. Check your connection.</p>'});
   });
@@ -1477,7 +1591,7 @@ function loadNearOld2(cc){
     var info=COUNTRIES[c];
     var opts=Object.keys(COUNTRIES).map(function(k){return '<option value="'+k+'"'+(k===c?" selected":"")+'>'+COUNTRIES[k].n+'</option>'}).join("");
     out.innerHTML='<div class="near"><label for="cs">Showing music from</label><select id="cs">'+opts+'</select></div><div id="nr"><p class="msg">Loading…</p></div>';
-    $("cs").onchange=function(){ls("country",this.value);loadNear(this.value)};
+    $("cs").onchange=function(){ls("country",this.value);ls("apicks","[]");window.APT=0;loadNear(this.value)};
     var plays=getJ("plays",{}), shown=getJ("shown",[]);
     Promise.all(info.a.map(function(a){
       return jsonp("https://itunes.apple.com/search?media=music&entity=song"+(info.g?"":"&attribute=artistTerm")+"&limit=50&term="+encodeURIComponent(a))
@@ -1796,7 +1910,7 @@ $("djgo").onclick=djStart;
 $("djk").onclick=djNext;
 $("djx").onclick=djStop;
 $("djg").onchange=function(){
-  ls("djg",this.value);
+  ls("djg",this.value);ls("apicks","[]");window.APT=0;
   if(DJ.on){DJ.q=[]; DJ.seen={}; DJ.token++; djNext()}
 };
 $("djd").onchange=function(){
@@ -1917,7 +2031,11 @@ function djFill(){
   var tok=DJ.token, g=GENRES[$("djg").value];
   var cp=DJ.c?Promise.resolve(DJ.c):detectCountry().then(function(c){DJ.c=c;return c});
   return cp.then(function(c){
-    return mixSongs(c,16,g?g.t:"").then(function(l){return [l]});
+    var pk = getPicks();
+if (pk.length >= 3) {
+  return feedMixed(pk, c, 12).then(function(l) { return [l]; });
+}
+return mixSongs(c, 16, g ? g.t : "").then(function(l) { return [l] });
     var info=COUNTRIES[c], a=shuffle(info.a.slice()), jobs=[];
     if(g){
       jobs.push(itunes(g.t+" "+info.n,"music","song",25));
@@ -2680,11 +2798,24 @@ function route(){
 (function(){
   var b=$("shr");
   b.onclick=function(){
-    var u=(location.origin&&location.origin!=="null"?location.origin:"")+(CURPATH||"/");
+    var u=(location.origin&&location.origin!=="null"?location.origin:"")+(CURPATH||"/")+(window.SHARE_TAIL||"");
     if(navigator.share){navigator.share({title:"menya finder",url:u}).catch(function(){})}
     else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast("Link copied")},function(){toast(u)})}
     else toast(u);
   };
+})();
+/* open a shared feed link: up to 500 artists */
+(function(){
+  var m=(location.hash||"").match(/[#&]f=([^&]+)/); if(!m) return;
+  unpackFeed(m[1]).then(function(a){
+    a=a.filter(Boolean).slice(0,500);
+    if(a.length<3) return;
+    ls("picks",JSON.stringify(a)); ls("picks_skip",""); ls("fshown","[]"); ls("fart","{}");
+    try{history.replaceState({},"",location.pathname+location.search)}catch(e){}
+    var p=$("apk"); if(p) p.classList.remove("on");
+    toast(a.length+" artists loaded from shared link");
+    var c=document.querySelector('.chip[data-m="near"]'); if(c) c.click();
+  });
 })();
 window.onpopstate = function() {
     if (maBack()) return;
