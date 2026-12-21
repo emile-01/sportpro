@@ -2,6 +2,7 @@
   "name": "Menya Books",
   "short_name": "Menya Books",
   "description": "Free bookkeeping app for small businesses.",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
