@@ -8,7 +8,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://broad.menya.site/">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <meta name="application-name" content="Broad">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://iptv-org.github.io" crossorigin>
 <link rel="preconnect" href="https://de1.api.radio-browser.info" crossorigin>
 <script>
-(function(){try{var t=(localStorage.getItem("broad.theme")||"auto").replace(/"/g,"");var d=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#000000"}catch(e){}})()
+(function(){try{var t=(localStorage.getItem("broad.theme")||"auto").replace(/"/g,"");var d=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#121418":"#ffffff"}catch(e){}})()
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-46Y1K4H98M"></script>
 <script>
@@ -955,7 +955,7 @@ $("#theme").onclick=function(){
   var n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";store.set("broad.theme",n);
   var d=n==="dark"||(n==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.setAttribute("data-theme",d?"dark":"light");
-  var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#000000";
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#121418":"#ffffff";
   toast("Appearance: "+(n==="auto"?"device":n));
 };
 /* country sheet */
