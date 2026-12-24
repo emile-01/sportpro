@@ -3538,12 +3538,13 @@ function mine(){
 window.renderVote=function(){
   out.innerHTML='<h2>Surprise</h2><p>Make a playlist and send it with your message.</p>'+
     '<div style="display:grid;gap:14px;max-width:640px">' +
+    '<label class="sl">Friend’s name<input id="s_to" maxlength="30" autocapitalize="words" placeholder="Divine"></label>' +
     '<label class="sl">Title<input id="s_title" maxlength="60" autocapitalize="sentences" placeholder="Happy birthday!"></label>' +
     '<label class="sl">Your name<input id="s_name" maxlength="40" autocapitalize="words" placeholder="Your name"></label>' +
     '<label class="sl">Message (up to 300 letters)<textarea id="s_msg" maxlength="300" autocapitalize="sentences" placeholder="Write something kind"></textarea></label></div>' +
     '<form class="sf" id="sF"><input id="sQ" type="search" enterkeyhint="search" placeholder="Search songs or artists"><button class="btn">Search</button></form>' +
     '<div id="sR"></div><div id="sL"></div><p></p><button type="button" class="btn" id="sS">Share surprise</button>';
-  ["title","name","msg"].forEach(function(k){var el=$("s_"+k); el.value=S[k]; el.oninput=function(){S[k]=el.value;save()}});
+  ["to","title","name","msg"].forEach(function(k){var el=$("s_"+k); el.value=S[k]||""; el.oninput=function(){S[k]=el.value;save()}});
   $("sF").onsubmit=function(e){
     e.preventDefault();
     var q=$("sQ").value.trim(), box=$("sR"); if(!q) return; $("sQ").blur();
@@ -3560,7 +3561,7 @@ window.renderVote=function(){
   };
   $("sS").onclick=function(){
     if(!S.name.trim()||!S.list.length){toast("Add your name and at least one song");return}
-    var url=location.origin+"/#s="+enc({t:S.title,n:S.name,m:S.msg,c:cc,i:S.list.map(function(t){return t.trackId})});
+    var url=location.origin+"/#s="+enc({f:S.to,t:S.title,n:S.name,m:S.msg,c:cc,i:S.list.map(function(t){return t.trackId})});
     var text = S.name.trim() + " wants you to see this 🎁 Open your surprise:";
     if (navigator.share) navigator.share({ title: "A surprise for you", text: text, url: url }).catch(function() {});
     else navigator.clipboard.writeText(text + " " + url).then(function() { toast("Invite copied") }, function() { toast("Couldn't copy the invite") });
@@ -3573,18 +3574,70 @@ var h=location.hash.match(/^#s=([\w-]+)$/); if(!h) return;
 try{history.replaceState(history.state,"",location.pathname+location.search)}catch(e){}
 var d, ids;
 try{d=dec(h[1]); ids=d.i.map(Number).filter(Boolean).slice(0,20)}catch(e){toast("This surprise link is broken");return}
-var g=document.createElement("div");
-g.style.cssText="position:fixed;inset:0;z-index:35;background:var(--bg);overflow-y:auto;padding:24px 16px 260px";
-g.innerHTML='<div style="max-width:640px;margin:0 auto"><button type="button" class="chip" id="gX">Close</button><h1>'+esc(d.t||"A surprise for you 🎁")+'</h1><p>'+esc(d.n)+' wants you to see this. Wishing you the best day!</p><p style="color:var(--ink)">'+esc(d.m)+'</p><p>Here is a playlist for you.</p><button type="button" class="btn" id="gP" disabled>&#9654; Play playlist</button><div id="gL"><p class="msg">Loading songs…</p></div></div>';
+
+var css=document.createElement("style");
+css.textContent=
+'#gift{position:fixed;inset:0;z-index:9000;background:#000;color:#000;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 20px);text-align:center;font-family:Lora,Georgia,serif;overflow-wrap:anywhere}'+
+'#gift p{color:#000}'+
+'.gtag{margin:auto 0;width:100%;max-width:300px;background:#fff;border-radius:6px;padding:32px 16px;transform:rotate(-3deg)}'+
+'.gtag b{display:block;font-size:40px;line-height:1.2;margin:8px 0}'+
+'.gbtn{border:0;border-radius:99px;background:#fff;color:#000;padding:0 36px;min-height:56px;flex:none;font:700 17px var(--font)}'+
+'.gcard{flex:1;min-height:0;width:100%;max-width:420px;overflow-y:auto;display:flex;background:#fff;border-radius:8px;margin:12px 0 20px;animation:gup .8s ease}'+
+'.gin{margin:auto;width:100%;padding:28px 24px}'+
+'.gin h1{font:700 32px/1.25 Lora,Georgia,serif;margin:0}'+
+'.gin hr{width:44px;border:0;border-top:3px solid #000;margin:26px auto}'+
+'.gin p{font-size:21px;line-height:1.6;margin:0 0 30px;white-space:pre-line}'+
+'.gpl{flex:none;width:100%;max-width:420px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:14px;text-align:left;font-family:var(--font)}'+
+'.gpl img{width:56px;height:56px;border-radius:10px;border:2px solid #000;filter:grayscale(1)}'+
+'.gpl div{flex:1;min-width:0}.gpl b,.gpl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+'.gpl button{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;padding:0}'+
+'@keyframes gup{from{transform:translateY(40px);opacity:0}}'+
+'@media(prefers-reduced-motion:reduce){.gcard{animation:none}}';
+document.head.appendChild(css);
+var font=document.createElement("link"); font.rel="stylesheet";
+font.href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&display=swap";
+document.head.appendChild(font);
+
+var g=document.createElement("div"); g.id="gift";
+g.innerHTML='<div class="gtag"><span>For</span><b>'+esc(d.f||"you")+'</b><span>from '+esc(d.n)+'</span></div><button type="button" class="gbtn" id="gO" disabled>Wrapping…</button>';
 document.body.appendChild(g);
-$("gX").onclick=function(){g.remove()};
-jsonp("https://itunes.apple.com/lookup?id="+ids.join(",")+"&country="+(/^[a-z]{2}$/.test(d.c)?d.c:"us")).then(function(r){
-  var l=ids.map(function(id){return (r.results||[]).filter(function(t){return t.trackId===id&&t.previewUrl})[0]}).filter(Boolean);
-  if(!l.length) throw 0;
-  function play(i){if(window.OFF)OFF.play=false; DJ.pre=l.slice(i).concat(l.slice(0,i)); $("djg").value=""; djStart()}
-  $("gL").innerHTML=rows(l,"Play"); each($("gL"),play);
-  $("gP").disabled=false; $("gP").onclick=function(){play(0)};
-}).catch(function(){$("gL").innerHTML='<p class="msg">Could not load the songs. Open the link again.</p>'});
+
+var songs=[], n=0, fails=0, player=new Audio();
+var PLAY='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>';
+var PAUSE='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg>';
+function icon(){var b=$("gB"); if(!b) return; b.innerHTML=player.paused?PLAY:PAUSE; b.setAttribute("aria-label",player.paused?"Play":"Pause")}
+function start(i){
+  n=i; var t=songs[n];
+  $("gI").src=t.artworkUrl100; $("gS").textContent=t.trackName; $("gA").textContent=t.artistName;
+  player.src=t.previewUrl;
+  var p=player.play(); if(p&&p.catch) p.catch(icon);
+}
+player.onplay=player.onpause=icon;
+player.onplaying=function(){fails=0};
+player.onended=function(){if(n+1<songs.length) start(n+1); else icon()};
+player.onerror=function(){if(++fails<songs.length) start((n+1)%songs.length)};
+
+function open(){
+  try{history.pushState({gift:1},"")}catch(e){}
+  addEventListener("popstate",function(){player.onpause=player.onerror=null;player.pause();g.remove()},{once:true});
+  g.innerHTML='<div class="gcard"><div class="gin"><h1>'+esc(d.t||"A surprise for you")+'</h1><hr><p>'+esc(d.m)+'</p><p style="font-style:italic;margin:0">'+esc(d.n)+'</p></div></div>'+
+    '<div class="gpl"><img id="gI" alt=""><div><b id="gS"></b><span id="gA"></span></div><button type="button" id="gB"></button></div>';
+  $("gB").onclick=function(){
+    if(!player.paused) player.pause();
+    else if(player.ended) start(0);
+    else player.play().catch(icon);
+  };
+  start(0); icon();
+}
+function load(){
+  var b=$("gO"); b.disabled=true; b.textContent="Wrapping…";
+  jsonp("https://itunes.apple.com/lookup?id="+ids.join(",")+"&country="+(/^[a-z]{2}$/.test(d.c)?d.c:"us")).then(function(r){
+    songs=ids.map(function(id){return (r.results||[]).filter(function(t){return t.trackId===id&&t.previewUrl})[0]}).filter(Boolean);
+    if(!songs.length) throw 0;
+    b.disabled=false; b.textContent="Tap to unwrap"; b.onclick=open;
+  }).catch(function(){b.disabled=false; b.textContent="Try again"; b.onclick=load});
+}
+load();
 })();
 </script>
 <style>
