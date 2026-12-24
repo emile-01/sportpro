@@ -3564,17 +3564,18 @@ window.renderVote=function(){
     var text = S.name.trim() + " wants you to see this 🎁 Open your surprise:";
     if (navigator.share) navigator.share({ title: "A surprise for you", text: text, url: url }).catch(function() {});
     else navigator.clipboard.writeText(text + " " + url).then(function() { toast("Invite copied") }, function() { toast("Couldn't copy the invite") });
+  };
   mine();
-};
-
-/* what the friend sees */
+  };
+  
+  /* what the friend sees */
 var h=location.hash.match(/^#s=([\w-]+)$/); if(!h) return;
 try{history.replaceState(history.state,"",location.pathname+location.search)}catch(e){}
 var d, ids;
 try{d=dec(h[1]); ids=d.i.map(Number).filter(Boolean).slice(0,20)}catch(e){toast("This surprise link is broken");return}
 var g=document.createElement("div");
 g.style.cssText="position:fixed;inset:0;z-index:35;background:var(--bg);overflow-y:auto;padding:24px 16px 260px";
-g.innerHTML='<div style="max-width:640px;margin:0 auto"><button type="button" class="chip" id="gX">Close</button><h1>'+esc(d.t||"A surprise for you 🎁")+'</h1><p>'+esc(d.n)+' is wishing you the best day.</p><p style="color:var(--ink)">'+esc(d.m)+'</p><p>Here is a playlist for you.</p><button type="button" class="btn" id="gP" disabled>&#9654; Play playlist</button><div id="gL"><p class="msg">Loading songs…</p></div></div>';
+g.innerHTML='<div style="max-width:640px;margin:0 auto"><button type="button" class="chip" id="gX">Close</button><h1>'+esc(d.t||"A surprise for you 🎁")+'</h1><p>'+esc(d.n)+' wants you to see this. Wishing you the best day!</p><p style="color:var(--ink)">'+esc(d.m)+'</p><p>Here is a playlist for you.</p><button type="button" class="btn" id="gP" disabled>&#9654; Play playlist</button><div id="gL"><p class="msg">Loading songs…</p></div></div>';
 document.body.appendChild(g);
 $("gX").onclick=function(){g.remove()};
 jsonp("https://itunes.apple.com/lookup?id="+ids.join(",")+"&country="+(/^[a-z]{2}$/.test(d.c)?d.c:"us")).then(function(r){
