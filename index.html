@@ -3553,7 +3553,7 @@ window.renderVote = function() {
     '<label class="sl">Message (up to 50 words)<textarea id="s_msg" maxlength="400" autocapitalize="sentences" placeholder="Write something kind"></textarea></label></div>' +
      
  '<form class="sf" id="sF"><input id="sQ" type="search" enterkeyhint="search" placeholder="Search songs or artists"><button class="btn">Search</button></form>' +
-    '<div id="sR"></div><div id="sL"></div><p></p><button type="button" class="btn" id="sP">Preview</button> <button type="button" class="btn" id="sS">Share surprise</button>';
+    '<div id="sR"></div><div id="sL"></div><p></p><button type="button" class="btn" id="sS">Share surprise</button>';
   ["to","title","name","msg"].forEach(function(k){var el=$("s_"+k); el.value=S[k]||""; if(k==="msg") el.value=S[k]=cut50(el.value); el.oninput=function(){if(k==="msg"&&cut50(el.value)!==el.value) el.value=cut50(el.value); S[k]=el.value;save()}});
   $("sF").onsubmit=function(e){
     e.preventDefault();
@@ -3572,12 +3572,7 @@ window.renderVote = function() {
   function pay(){return enc({d:Date.now(),f:S.to,t:S.title,n:S.name,m:S.msg,c:cc,i:S.list.map(function(t){return t.trackId}),x:S.list.map(function(t){return (t.x||"").trim()})})}
   
   
-  $("sP").onclick=function(){
-    if(!S.list.length){toast("Add at least one song");return}
-    var w=document.createElement("div"); w.style.cssText="position:fixed;inset:0;z-index:9500;background:#000;display:flex;flex-direction:column";
-    w.innerHTML='<button type="button" class="btn" style="margin:8px">Close preview</button><iframe allow="autoplay" style="flex:1;border:0" src="/?p='+Date.now()+'#s='+pay()+'"></iframe>';
-    w.firstChild.onclick=function(){w.remove()}; document.body.appendChild(w);
-  };
+
   $("sS").onclick=function(){
     if(!S.name.trim()||!S.list.length){toast("Add your name and at least one song");return}
     var p=pay(), id=Math.random().toString(36).slice(2,10), url=location.origin+"/#s="+p, x=new XMLHttpRequest();
@@ -3606,6 +3601,14 @@ css.textContent=
 '.gbody{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:560px;margin:0 auto;padding:24px 20px;font:400 18px/28px var(--font);animation:gup .6s ease}'+
 '#gift .gbody h2{margin:24px 0 14px}#gift .gbody p{color:var(--ink);margin:0 0 14px;white-space:pre-line}'+
 '.gbody{display:flex;flex-direction:column;text-align:center}#gift .gbody>:first-child{margin-top:auto}#gift .gbody>:last-child{margin-bottom:auto}#gift .gbody h2{font-size:28px;line-height:36px}'+
+'#gE{position:absolute;inset:0;z-index:2;background:var(--bg);display:flex;flex-direction:column;overflow-y:auto;padding:env(safe-area-inset-top,0px) 28px env(safe-area-inset-bottom,0px);animation:gup .6s ease}' +
+'#gE>*{flex:none;width:100%;max-width:480px;margin-left:auto;margin-right:auto}' +
+'.ge-m{padding:48px 0}.ge-m h1{font:700 52px/54px var(--font);letter-spacing:-.035em;margin:0 0 18px}#gE .ge-m p{color:var(--mute);font:400 17px/26px var(--font);margin:0}' +
+'.ge-j{display:block;margin-top:32px;background:var(--ink);color:var(--bg);border-radius:99px;font:600 16px/56px var(--font);text-align:center;text-decoration:none}' +
+'#gE .ge-b{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--divider);border-bottom:1px solid var(--divider);padding:26px 0;color:var(--ink);text-decoration:none}' +
+'.ge-b b{display:block;font:600 20px/28px var(--font)}.ge-b small{color:var(--mute);font:400 15px/22px var(--font)}' +
+'.ge-b i{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--mute);display:flex;align-items:center;justify-content:center}' +
+'.ge-r{border:0;background:none;color:var(--mute);font:500 14px/64px var(--font)}' +
 '.gpl{flex:none;width:100%;max-width:560px;margin:0 auto;border-top:1px solid var(--divider);padding:12px 16px 20px}'+
 '.gseg{display:flex;gap:4px;margin-bottom:12px}.gseg i{flex:1;height:3px;border-radius:3px;background:var(--tint2);overflow:hidden}.gseg u{display:block;height:100%;width:0;background:var(--ink)}'+
 '.grow{display:flex;align-items:center;gap:12px}.grow img{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--tint)}'+
@@ -3664,11 +3667,22 @@ function tick(){
   for(var i=0;i<s.children.length;i++) s.children[i].firstChild.style.width=(i<n?100:i>n?0:a.duration?100*a.currentTime/a.duration:0)+"%";
 }
 deck.forEach(function(a){
-  a.onended=function(){if(a!==deck[cur]||mix) return; if(n+1<songs.length) go(n+1,0); else{done=true;icon()}};
+  a.onended=function(){if(a!==deck[cur]||mix) return; if(n+1<songs.length) go(n+1,0); else{done=true;icon();finish()}};
   a.onerror=function(){if(a===deck[cur]&&a.src.indexOf("data:")!==0&&++fails<songs.length) go((n+1)%songs.length,0)};
   a.onplaying=function(){fails=0};
   a.ontimeupdate=function(){if(timer) tick()};
 });
+function finish(){
+  done=true; mix=null; deck.forEach(function(a){a.pause()}); icon();
+  if($("gE")) return;
+  var e=document.createElement("div"); e.id="gE";
+  e.innerHTML='<div class="gh">menya finder</div>'+
+    '<div class="ge-m"><h1>Now it’s<br>your turn.</h1><p>Listen to all the songs and surprise someone you care about.</p><a class="ge-j" href="/nearme">Join menya finder</a></div>'+
+    '<a class="ge-b" href="https://broad.menya.site" target="_blank" rel="noopener"><span><b>Join Broad</b><small>Radio and TV online</small></span><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>'+
+    '<button type="button" class="ge-r">Read the letter again</button>';
+  g.appendChild(e);
+  e.querySelector(".ge-r").onclick=function(){e.remove(); go(0,0)};
+}
 function close(){clearInterval(timer); timer=null; deck.forEach(function(a){a.onended=a.onerror=a.ontimeupdate=null; a.pause()}); g.remove()}
 function open(){
   try{history.pushState({gift:1},"")}catch(e){}
@@ -3686,7 +3700,7 @@ function open(){
     if(paused) deck.forEach(function(a){a.pause()}); else{run(deck[cur]); if(mix) run(mix.from)}
     icon();
   };
-  if($("gX")) $("gX").onclick=function(){go((n+1)%songs.length,1.2)};
+  if($("gX")) $("gX").onclick=function(){if(n+1<songs.length) go(n+1,1.2); else finish()};
   go(0,0); last=Date.now(); timer=setInterval(tick,80);
 }
 function load(){
@@ -3735,7 +3749,7 @@ window.renderVote=function(){
     ["Who is it for?",[label("to"),label("name")]],
     ["What do you want to say?",[label("title"),label("msg")]],
     ["Choose songs",[$("sF"),$("sR"),$("sL")]],
-    ["Ready to send",[$("sP"),$("sS")]]
+    ["Ready to send",[$("sS")]]
   ];
   var w=document.createElement("div"); w.className="wz";
   w.innerHTML='<div class="wzbar"><i></i><i></i><i></i><i></i></div><h2></h2>';
