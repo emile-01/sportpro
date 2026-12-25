@@ -3543,7 +3543,7 @@ function mine(){
   });
 }
 function cut50(v) { return v.match(/^\s*(?:\S+(?:\s+|$)){0,50}/)[0] }
-var GT=[["Ocean","#2446c7","#142a85","#ffe3e8","#3d0f22","#ff5a45","#ffd23f"],["Rose","#c2255c","#7d1239","#fff0f3","#4a0d24","#ff8a65","#ffc9d6"],["Forest","#12694a","#073d2a","#fdf6d8","#123524","#ff8a3d","#ffd23f"],["Sunset","#f4622e","#9c300a","#fff3e0","#3b1505","#ff6f91","#ffd23f"],["Purple","#5b2bb5","#33146f","#f1e8ff","#260d52","#ff6fae","#7ef0c4"],["Night","#15182b","#05060d","#262b4a","#ffffff","#22d3ee","#ff8fc7"]];
+
 window.renderVote = function() {
   out.innerHTML='<h2>Surprise</h2><p>Make a playlist and send it with your message.</p>'+
     '<div style="display:grid;gap:14px;max-width:640px">' +
@@ -3551,7 +3551,7 @@ window.renderVote = function() {
     '<label class="sl">Title<input id="s_title" maxlength="60" autocapitalize="sentences" placeholder="Happy birthday!"></label>' +
     '<label class="sl">Your name<input id="s_name" maxlength="40" autocapitalize="words" placeholder="Your name"></label>' +
     '<label class="sl">Message (up to 50 words)<textarea id="s_msg" maxlength="400" autocapitalize="sentences" placeholder="Write something kind"></textarea></label></div>' +
-    '<p>Choose a colour</p><div id="sT" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:640px">' + GT.map(function(t, i) { return '<button type="button" data-k="' + i + '" style="border:0;border-radius:12px;padding:8px;background:' + t[1] + '"><span style="display:block;background:' + t[3] + ';color:' + t[4] + ';border-top:6px solid ' + t[5] + ';border-radius:4px;padding:10px 0;font-weight:700">' + t[0] + '</span></button>' }).join("") + '</div>' +
+     
  '<form class="sf" id="sF"><input id="sQ" type="search" enterkeyhint="search" placeholder="Search songs or artists"><button class="btn">Search</button></form>' +
     '<div id="sR"></div><div id="sL"></div><p></p><button type="button" class="btn" id="sP">Preview</button> <button type="button" class="btn" id="sS">Share surprise</button>';
   ["to","title","name","msg"].forEach(function(k){var el=$("s_"+k); el.value=S[k]||""; if(k==="msg") el.value=S[k]=cut50(el.value); el.oninput=function(){if(k==="msg"&&cut50(el.value)!==el.value) el.value=cut50(el.value); S[k]=el.value;save()}});
@@ -3569,9 +3569,9 @@ window.renderVote = function() {
       });
     }).catch(function(){box.innerHTML='<p class="msg">Search failed. Check your internet.</p>'});
   };
-  function pay(){return enc({d:Date.now(),f:S.to,t:S.title,n:S.name,m:S.msg,k:S.k||0,c:cc,i:S.list.map(function(t){return t.trackId}),x:S.list.map(function(t){return (t.x||"").trim()})})}
-  function pick(){$("sT").querySelectorAll("button").forEach(function(b){var on=+b.dataset.k===(S.k||0);b.style.outline=on?"3px solid var(--ink)":"none";b.setAttribute("aria-pressed",on)})}
-  $("sT").querySelectorAll("button").forEach(function(b){b.onclick=function(){S.k=+b.dataset.k;save();pick()}}); pick();
+  function pay(){return enc({d:Date.now(),f:S.to,t:S.title,n:S.name,m:S.msg,c:cc,i:S.list.map(function(t){return t.trackId}),x:S.list.map(function(t){return (t.x||"").trim()})})}
+  
+  
   $("sP").onclick=function(){
     if(!S.list.length){toast("Add at least one song");return}
     var w=document.createElement("div"); w.style.cssText="position:fixed;inset:0;z-index:9500;background:#000;display:flex;flex-direction:column";
@@ -3605,7 +3605,7 @@ css.textContent=
 '#gift .gbtn{margin:0 16px 24px}'+
 '.gbody{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:560px;margin:0 auto;padding:24px 20px;font:400 18px/28px var(--font);animation:gup .6s ease}'+
 '#gift .gbody h2{margin:24px 0 14px}#gift .gbody p{color:var(--ink);margin:0 0 14px;white-space:pre-line}'+
-'#gN{margin-bottom:8px}'+
+'.gbody{display:flex;flex-direction:column;text-align:center}#gift .gbody>:first-child{margin-top:auto}#gift .gbody>:last-child{margin-bottom:auto}#gift .gbody h2{font-size:28px;line-height:36px}'+
 '.gpl{flex:none;width:100%;max-width:560px;margin:0 auto;border-top:1px solid var(--divider);padding:12px 16px 20px}'+
 '.gseg{display:flex;gap:4px;margin-bottom:12px}.gseg i{flex:1;height:3px;border-radius:3px;background:var(--tint2);overflow:hidden}.gseg u{display:block;height:100%;width:0;background:var(--ink)}'+
 '.grow{display:flex;align-items:center;gap:12px}.grow img{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--tint)}'+
@@ -3634,7 +3634,7 @@ function move(el,change){
 }
 function show(animate){
   var t=songs[n];
-  function words(){$("gN").textContent=songs.length>1?"Song "+(n+1)+" of "+songs.length:"";$("gM").textContent=text(t)}
+  function words(){$("gM").textContent=text(t)}
   function info(){$("gI").src=t.artworkUrl100;$("gS").textContent=t.trackName;$("gA").textContent=t.artistName}
   if(animate){move($("gW"),words);move($("gT"),info)}else{words();info()}
 }
@@ -3676,7 +3676,7 @@ function open(){
   deck.forEach(function(a){a.src=SIL; run(a); a.pause()});   /* lets phones play the second song */
   var date=d.d?new Date(d.d).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
   g.innerHTML='<div class="gh">menya finder</div><div class="gbody"><div class="gmu">'+date+'</div>'+(d.t?'<h2>'+esc(d.t)+'</h2>':'<br>')+
-    '<p>Dear '+esc(d.f||"friend")+',</p><div id="gW"><div class="gmu" id="gN"></div><p id="gM"></p></div><p style="margin-top:28px">With love,\n'+esc(d.n)+'</p></div>'+
+    '<p>Dear '+esc((d.f||"friend").trim())+',</p><div id="gW"><div class="gmu" id="gN"></div><p id="gM"></p></div><p style="margin-top:28px">'+esc(d.n)+'</p></div>'+
     '<div class="gpl"><div class="gseg" id="gG">'+songs.map(function(){return "<i><u></u></i>"}).join("")+'</div><div class="grow" id="gT"><img id="gI" alt=""><div class="gtx"><div id="gS"></div><div class="gmu" id="gA"></div></div></div></div>';
   var row=$("gT"), box=document.createElement("div"); box.className="grow"; row.parentNode.appendChild(box); box.appendChild(row); row.style.cssText="flex:1;min-width:0";
   box.insertAdjacentHTML("beforeend",'<button type="button" class="ib" id="gB"></button>'+(songs.length>1?'<button type="button" class="ib" id="gX" aria-label="Next song">'+NEXT+'</button>':''));
@@ -3705,7 +3705,7 @@ body.typing #bn,body.typing #dj,body.typing #player{visibility:hidden}
 .sl{display:grid;gap:6px;font:600 14px/20px var(--font)}
 textarea{width:100%;min-height:100px;resize:vertical;font:400 16px/24px var(--font);padding:11px 12px;border:1px solid var(--divider);border-radius:10px;background:var(--bg);color:var(--ink);outline:0}
 textarea:focus{border-color:var(--ink)}
-#sS{width:100%;max-width:640px}
+#sP,#sS{width:100%;max-width:640px;margin-top:8px}
 p:has(+#sT),#sT{display:none}
 </style>
 <script>
@@ -3719,6 +3719,49 @@ v.addEventListener("resize",function(){
   if(v.height>last+120&&typing(document.activeElement)) document.activeElement.blur();
   last=v.height;
 });
+})();
+</script>
+<script>
+/* ===== Surprise: one step at a time ===== */
+(function(){
+var draw=window.renderVote, step=0;
+var css=document.createElement("style");
+css.textContent=".wz{max-width:640px}.wz h2{margin:16px 0 14px}.wzbar{display:flex;gap:4px;margin-top:8px}.wzbar i{flex:1;height:3px;border-radius:3px;background:var(--tint2)}.wzbar i.on{background:var(--ink)}.wzs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.wzs[hidden]{display:none}.wzs .sf{margin:0}.wzs #sS,.wzs #sP{width:100%;margin:0}.wzn{display:flex;gap:8px;margin-top:24px}.wzn .btn{flex:1}.wzn [hidden]{display:none}.wzn #wzB{background:var(--tint);color:var(--ink)}";
+document.head.appendChild(css);
+window.renderVote=function(){
+  draw();
+  function label(k){return $("s_"+k).closest("label")}
+  var parts=[
+    ["Who is it for?",[label("to"),label("name")]],
+    ["What do you want to say?",[label("title"),label("msg")]],
+    ["Choose songs",[$("sF"),$("sR"),$("sL")]],
+    ["Ready to send",[$("sP"),$("sS")]]
+  ];
+  var w=document.createElement("div"); w.className="wz";
+  w.innerHTML='<div class="wzbar"><i></i><i></i><i></i><i></i></div><h2></h2>';
+  var boxes=parts.map(function(p){
+    var b=document.createElement("div"); b.className="wzs";
+    p[1].forEach(function(el){b.appendChild(el)});
+    w.appendChild(b); return b;
+  });
+  var nav=document.createElement("div"); nav.className="wzn";
+  nav.innerHTML='<button type="button" class="btn" id="wzB">Back</button><button type="button" class="btn" id="wzN">Next</button>';
+  w.appendChild(nav); out.innerHTML=""; out.appendChild(w);
+  function show(){
+    boxes.forEach(function(b,i){b.hidden=i!==step});
+    w.querySelector("h2").textContent=parts[step][0];
+    w.querySelectorAll(".wzbar i").forEach(function(x,i){x.classList.toggle("on",i<=step)});
+    $("wzB").hidden=step===0; $("wzN").hidden=step===3;
+    window.scrollTo(0,0);
+  }
+  $("wzB").onclick=function(){step--; show()};
+  $("wzN").onclick=function(){
+    if(step===0&&!$("s_name").value.trim()){toast("Write your name first");return}
+    if(step===2&&!$("sL").querySelector(".row")){toast("Add at least one song");return}
+    step++; show();
+  };
+  show();
+};
 })();
 </script>
 <script>route();</script>
